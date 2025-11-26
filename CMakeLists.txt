@@ -17,6 +17,10 @@ option(
 	OFF
 )
 
+# TODO seems to have no effect. User needs to set when
+# compiling/linking their code with the library
+# Check there are no performance issues by removing this.
+# It seemed like there was, but perhaps a coincidence...
 option(
 	MCL_USE_OMP
 	"Use OMP for multi-threading support"
@@ -25,16 +29,21 @@ option(
 
 set(MCL_CFLAGS_STANDALONE -fno-threadsafe-statics -fno-exceptions -fno-rtti -DCYBOZU_DONT_USE_STRING -DCYBOZU_DONT_USE_EXCEPTION CACHE STRING "add user defined CFLAGS")
 
+# TODO probably ok to remove, as it's hard coded to TRUE below
 option(
 	MCL_USE_LLVM
 	"use base64.ll with -DCMAKE_CXX_COMPILER=clang++"
 	ON
 )
+
+# TODO get these working
 option(
 	MCL_BUILD_SAMPLE
 	"Build mcl samples"
 	OFF
 )
+
+# TODO check this still works
 option(
 	MCL_BUILD_TESTING
 	"Build mcl tests"
@@ -103,6 +112,9 @@ target_sources(mcl PRIVATE src/asm/bint-x64-amd64.S)
 target_sources(mcl_st PRIVATE src/asm/bint-x64-amd64.S)
 
 # use generated asm or compile base${BIT}.ll by clang
+# TODO see if error with MCL_USE_LLVM=0
+# TODO is clang actually being used?
+# TODO any performance issues or bugs with just gcc?
 target_compile_definitions(mcl PUBLIC MCL_USE_LLVM=1)
 target_compile_definitions(mcl_st PUBLIC MCL_USE_LLVM=1)
 target_sources(mcl PRIVATE src/asm/x86-64.S)
