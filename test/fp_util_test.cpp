@@ -253,12 +253,12 @@ CYBOZU_TEST_AUTO(BitIterator)
 		const Tbl& t = tbl[i];
 		for (size_t w = 1; w <= 32; w++) {
 			mcl::fp::BitIterator<uint32_t> bi(t.v, t.n);
-			mpz_class x;
+			mpz_class1 x;
 			mcl::gmp::setArray(x, t.v, t.n);
 			size_t bitPos = 0;
 			while (bi.hasNext()) {
 				uint32_t v1 = bi.getNext(w);
-				mpz_class v2 = x & bi.mask(w);
+				mpz_class1 v2 = x & bi.mask(w);
 				CYBOZU_TEST_EQUAL(v2, v1);
 				v1 = mcl::fp::getUnitAt(t.v, t.n, bitPos) & bi.mask(w);
 				CYBOZU_TEST_EQUAL(v2, v1);
@@ -270,11 +270,11 @@ CYBOZU_TEST_AUTO(BitIterator)
 		// w = 1
 		{
 			mcl::fp::BitIterator<uint32_t> bi(t.v, t.n);
-			mpz_class x;
+			mpz_class1 x;
 			mcl::gmp::setArray(x, t.v, t.n);
 			while (bi.hasNext()) {
 				uint32_t v1 = bi.peekBit();
-				mpz_class v2 = x & 1;
+				mpz_class1 v2 = x & 1;
 				CYBOZU_TEST_EQUAL(v2, v1);
 				x >>= 1;
 				bi.skipBit();

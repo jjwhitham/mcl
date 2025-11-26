@@ -49,7 +49,7 @@ void benchFp(size_t bitSize)
 			"0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
 			"0x19481084109481094820948209482094820984290482212345678901234567900342308472047204720422423332197",
 			"0x209348209481094820984209842094820948204204243123456789012345679003423084720472047204224233321972",
-			
+
 		},
 #if MCL_FP_BIT >= 521
 		{
@@ -134,7 +134,7 @@ void benchToStr16()
 		std::string str;
 		Fp x(tbl[i]);
 		CYBOZU_BENCH("fp::arrayToHex", mcl::fp::arrayToHex, buf, sizeof(buf), x.getUnit(), x.getUnitSize(), true);
-		mpz_class y(tbl[i]);
+		mpz_class1 y(tbl[i]);
 		CYBOZU_BENCH("gmp:getStr ", mcl::gmp::getStr, str, y, 16);
 	}
 }
@@ -159,7 +159,7 @@ void benchFromStr16()
 		mcl::Unit buf[N];
 		CYBOZU_BENCH("fp:hexToArray", mcl::fp::hexToArray, buf, N, str.c_str(), str.size());
 
-		mpz_class y;
+		mpz_class1 y;
 		CYBOZU_BENCH("gmp:setStr  ", mcl::gmp::setStr, y, str, 16);
 	}
 }

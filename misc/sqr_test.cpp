@@ -18,15 +18,15 @@ int main()
 	try
 {
 	const size_t N = 8;
-	mpz_class mx("0x66");
+	mpz_class1 mx("0x66");
 	uint32_t x[N+N], xx[N*2];
 	std::cout << std::hex;
 	for (int i = 0; i < 100; i++) {
 		mcl::gmp::getArray(x, CYBOZU_NUM_OF_ARRAY(x), mx);
 		sqrPre(xx, x);
-		mpz_class y;
+		mpz_class1 y;
 		mcl::gmp::setArray(y, xx, N*2);
-		mpz_class mxx = mx * mx;
+		mpz_class1 mxx = mx * mx;
 		printf("x =0x"); dump(x, N);
 		if (y != mxx) {
 			puts("err");
@@ -37,7 +37,7 @@ int main()
 			printf("ok=0x"); dump(ok, N*2);
 			return 1;
 		}
-		mx = ((mxx>>3)+7) % (mpz_class(1) << (N * 32));
+		mx = ((mxx>>3)+7) % (mpz_class1(1) << (N * 32));
 	}
 	puts("ok");
 } catch (std::exception& e) {

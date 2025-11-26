@@ -11,10 +11,10 @@ using namespace mcl;
 #include "mont.hpp"
 
 template<class T>
-mpz_class getMpz(const T& x)
+mpz_class1 getMpz(const T& x)
 {
 	std::string str = x.getStr();
-	mpz_class t;
+	mpz_class1 t;
 	mcl::gmp::setStr(t, str);
 	return t;
 }
@@ -79,12 +79,12 @@ void customTest(const char *pStr, const char *xStr, const char *yStr)
 	rOrg = getStr(s);
 	{
 		puts("C");
-		mpz_class p(pStr);
+		mpz_class1 p(pStr);
 		Montgomery mont(p);
-		mpz_class x(xStr), y(yStr);
+		mpz_class1 x(xStr), y(yStr);
 		mont.toMont(x);
 		mont.toMont(y);
-		mpz_class z;
+		mpz_class1 z;
 		mont.mul(z, x, y);
 		mont.fromMont(z);
 		rC = getStr(z);

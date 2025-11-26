@@ -88,7 +88,7 @@ void testFp2()
 		(a + bi)^p = a - bi if p % 4 = 3
 	*/
 	{
-		const mpz_class& mp = Fp::getOp().mp;
+		const mpz_class1& mp = Fp::getOp().mp;
 		y = x;
 		Fp2::pow(z, y, mp);
 		if ((mp % 4) == 3) {
@@ -97,7 +97,7 @@ void testFp2()
 		CYBOZU_TEST_EQUAL(z, y);
 	}
 	{
-		mpz_class t = Fp::getOp().mp;
+		mpz_class1 t = Fp::getOp().mp;
 		t /= 2;
 		Fp x;
 		x.setMpz(t);
@@ -257,21 +257,21 @@ void testFpDbl()
 	{
 		std::string pstr;
 		Fp::getModulo(pstr);
-		mpz_class mp(pstr);
+		mpz_class1 mp(pstr);
 		mp <<= Fp::getUnitSize() * mcl::UnitBitSize;
-		mpz_class mp1 = mp - 1;
+		mpz_class1 mp1 = mp - 1;
 		mcl::gmp::getStr(pstr, mp1);
 		const char *tbl[] = {
 			"0", "1", "123456", "123456789012345668909", pstr.c_str(),
 		};
 		for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-			mpz_class mx(tbl[i]);
+			mpz_class1 mx(tbl[i]);
 			FpDbl x;
 			x.setMpz(mx);
 			for (size_t j = 0; j < CYBOZU_NUM_OF_ARRAY(tbl); j++) {
 				FpDbl y, z;
-				mpz_class mz, mo;
-				mpz_class my(tbl[j]);
+				mpz_class1 mz, mo;
+				mpz_class1 my(tbl[j]);
 				y.setMpz(my);
 				FpDbl::add(z, x, y);
 				mcl::gmp::addMod(mo, mx, my, mp);
@@ -299,11 +299,11 @@ void testFpDbl()
 	{
 		std::string pstr;
 		Fp::getModulo(pstr);
-		const mpz_class mp(pstr);
+		const mpz_class1 mp(pstr);
 		cybozu::XorShift rg;
 		for (int i = 0; i < 3; i++) {
 			Fp x, y, z;
-			mpz_class mx, my, mz, mo;
+			mpz_class1 mx, my, mz, mo;
 			x.setRand(rg);
 			y.setRand(rg);
 			x.getMpz(mx);
@@ -317,7 +317,7 @@ void testFpDbl()
 				ty = y;
 				tx.toMont();
 				ty.toMont();
-				mpz_class mtx, mty;
+				mpz_class1 mtx, mty;
 				tx.getMpz(mtx);
 				ty.getMpz(mty);
 				mo = mtx * mty;
@@ -336,7 +336,7 @@ void testFpDbl()
 				Fp tx;
 				tx = x;
 				tx.toMont();
-				mpz_class mtx;
+				mpz_class1 mtx;
 				tx.getMpz(mtx);
 				mo = mtx * mtx;
 			}

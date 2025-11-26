@@ -85,7 +85,7 @@ public:
 		powArray(z, u, un, y < 0);
 #endif
 	}
-	void mul(Ec& z, const mpz_class& y) const
+	void mul(Ec& z, const mpz_class1& y) const
 	{
 		powArray(z, gmp::getUnit(y), gmp::getUnitSize(y), y < 0);
 	}

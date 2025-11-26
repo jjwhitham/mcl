@@ -27,7 +27,7 @@ const char *primeTable[] = {
 
 void strToArray(uint64_t *p, size_t n, const char *pStr)
 {
-	mpz_class x;
+	mpz_class1 x;
 	mcl::gmp::setStr(x, pStr, 16);
 	mcl::gmp::getArray(p, n, x);
 }
@@ -150,9 +150,9 @@ void testMulI(const mcl::fp::FpGenerator& fg, int pn)
 		uint64_t z[MAX_N + 1];
 		rg.read(x, pn);
 		uint64_t y = rg.get64();
-		mpz_class mx;
+		mpz_class1 mx;
 		mcl::gmp::setArray(mx, x, pn);
-		mpz_class my;
+		mpz_class1 my;
 		mcl::gmp::set(my, y);
 		mx *= my;
 		uint64_t d = fg.mulUnit_(z, x, y);
@@ -177,11 +177,11 @@ void testShr1(const mcl::fp::Op& op, int pn)
 		uint64_t x[MAX_N];
 		uint64_t z[MAX_N];
 		rg.read(x, pn);
-		mpz_class mx;
+		mpz_class1 mx;
 		mcl::gmp::setArray(mx, x, pn);
 		mx >>= 1;
 		op.fp_shr1(z, x);
-		mpz_class my;
+		mpz_class1 my;
 		mcl::gmp::setArray(my, z, pn);
 		CYBOZU_TEST_EQUAL(mx, my);
 	}

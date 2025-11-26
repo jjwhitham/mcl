@@ -240,7 +240,7 @@ bool mulVecGLVlarge(G& z, const G *xVec, const void *yVec, size_t n, size_t buck
 	fp::getMpzAtType getMpzAt = fp::getMpzAtT<F>;
 	typedef mcl::Unit Unit;
 	const size_t next = F::getUnitSize();
-	mpz_class u[splitN], y;
+	mpz_class1 u[splitN], y;
 
 	const size_t tblByteSize = sizeof(G) * splitN * n;
 	const size_t ypByteSize = sizeof(Unit) * next * splitN * n;
@@ -292,7 +292,7 @@ static void mulVecGLVsmall(G& z, const G *xVec, const void* yVec, size_t n)
 	NafArray (*naf)[splitN] = (NafArray (*)[splitN])CYBOZU_ALLOCA(sizeof(NafArray) * n * splitN);
 	// layout tbl[splitN][n][tblSize];
 	G (*tbl)[tblSize] = (G (*)[tblSize])CYBOZU_ALLOCA(sizeof(G) * splitN * n * tblSize);
-	mpz_class u[splitN], y;
+	mpz_class1 u[splitN], y;
 	size_t maxBit = 0;
 
 	for (size_t i = 0; i < n; i++) {
@@ -357,7 +357,7 @@ void mulGLV_CT(G& Q, const G& P, const void *yVec)
 	const size_t tblSize = 1 << w;
 	G tbl[splitN][tblSize];
 	bool negTbl[splitN];
-	mpz_class u[splitN], y;
+	mpz_class1 u[splitN], y;
 	getMpzAt(y, yVec, 0);
 	GLV::split(u, y);
 	for (int i = 0; i < splitN; i++) {
@@ -449,12 +449,12 @@ struct GLV1T {
 	static const int splitN = 2;
 	static Fp rw; // rw = 1 / w = (-1 - sqrt(-3)) / 2
 	static size_t rBitSize;
-	static mpz_class v0, v1;
-	static mpz_class B[2][2];
-	static void (*optimizedSplit)(mpz_class u[2], const mpz_class& x);
+	static mpz_class1 v0, v1;
+	static mpz_class1 B[2][2];
+	static void (*optimizedSplit)(mpz_class1 u[2], const mpz_class1& x);
 public:
 #ifndef CYBOZU_DONT_USE_STRING
-	static void dump(const mpz_class& x)
+	static void dump(const mpz_class1& x)
 	{
 		printf("\"%s\",\n", mcl::gmp::getStr(x, 16).c_str());
 	}
@@ -479,16 +479,16 @@ public:
 	/*
 		x = u[0] + u[1] * lambda mod r
 	*/
-	static void split(mpz_class u[2], mpz_class& x)
+	static void split(mpz_class1 u[2], mpz_class1& x)
 	{
 		Fr::getOp().modp.modp(x, x);
 		if (optimizedSplit) {
 			optimizedSplit(u, x);
 			return;
 		}
-		mpz_class& a = u[0];
-		mpz_class& b = u[1];
-		mpz_class t;
+		mpz_class1& a = u[0];
+		mpz_class1& b = u[1];
+		mpz_class1 t;
 		t = (x * v0) >> rBitSize;
 		b = (x * v1) >> rBitSize;
 		a = x - (t * B[0][0] + b * B[1][0]);
@@ -512,7 +512,7 @@ public:
 		gmp::setStr(&b, B[1][0], "0x114ca50f7a8e2f3f657c1108d9d44cfd8");
 		assert(b); (void)b;
 		B[1][1] = B[0][0];
-		const mpz_class& r = Fr::getOp().mp;
+		const mpz_class1& r = Fr::getOp().mp;
 		v0 = ((B[1][1]) << rBitSize) / r;
 		v1 = ((-B[0][1]) << rBitSize) / r;
 		optimizedSplit = 0;
@@ -522,10 +522,10 @@ public:
 // rw = 1 / w = (-1 - sqrt(-3)) / 2
 template<class Ec> typename Ec::Fp GLV1T<Ec>::rw;
 template<class Ec> size_t GLV1T<Ec>::rBitSize;
-template<class Ec> mpz_class GLV1T<Ec>::v0;
-template<class Ec> mpz_class GLV1T<Ec>::v1;
-template<class Ec> mpz_class GLV1T<Ec>::B[2][2];
-template<class Ec> void (*GLV1T<Ec>::optimizedSplit)(mpz_class u[2], const mpz_class& x);
+template<class Ec> mpz_class1 GLV1T<Ec>::v0;
+template<class Ec> mpz_class1 GLV1T<Ec>::v1;
+template<class Ec> mpz_class1 GLV1T<Ec>::B[2][2];
+template<class Ec> void (*GLV1T<Ec>::optimizedSplit)(mpz_class1 u[2], const mpz_class1& x);
 
 /*
 	Software implementation of Attribute-Based Encryption: Appendixes
@@ -575,7 +575,7 @@ struct GLV1 : GLV1T<G1> {
 		}
 		return false;
 	}
-	static void init(const mpz_class& z, bool isBLS12, int curveType)
+	static void init(const mpz_class1& z, bool isBLS12, int curveType)
 	{
 		optimizedSplit = 0;
 		if (usePrecomputedTable(curveType)) return;
@@ -592,7 +592,7 @@ struct GLV1 : GLV1T<G1> {
 				1 + z^2 L = 0
 			*/
 			// only B[0][0] and v0 are used
-			const mpz_class& r = Fr::getOp().mp;
+			const mpz_class1& r = Fr::getOp().mp;
 			B[0][0] = z * z - 1; // L
 			v0 = (B[0][0] << rBitSize) / r;
 			if (curveType == BLS12_381.curveType) {
@@ -618,21 +618,21 @@ struct GLV1 : GLV1T<G1> {
 			B[1][0] = -2 * z - 1;
 			B[1][1] = -6 * z * z - 4 * z - 1;
 			// [v0 v1] = [r 0] * B^(-1)
-			const mpz_class& r = Fr::getOp().mp;
+			const mpz_class1& r = Fr::getOp().mp;
 			v0 = ((-B[1][1]) << rBitSize) / r;
 			v1 = ((B[1][0]) << rBitSize) / r;
 		}
 	}
 	// x = (a + b L) mod r
-	static inline void splitForBLS12(mpz_class u[2], const mpz_class& x)
+	static inline void splitForBLS12(mpz_class1 u[2], const mpz_class1& x)
 	{
-		mpz_class& a = u[0];
-		mpz_class& b = u[1];
-		mpz_class t;
+		mpz_class1& a = u[0];
+		mpz_class1& b = u[1];
+		mpz_class1 t;
 		b = (x * v0) >> rBitSize;
 		a = x - b * B[0][0];
 	}
-	static inline void optimizedSplitForBLS12_381(mpz_class u[2], const mpz_class& x)
+	static inline void optimizedSplitForBLS12_381(mpz_class1 u[2], const mpz_class1& x)
 	{
 		static const size_t n = 128 / mcl::UnitBitSize;
 		Unit xa[n*2], a[n], b[n];
@@ -645,7 +645,7 @@ struct GLV1 : GLV1T<G1> {
 		assert(dummy);
 		(void)dummy;
 	}
-	static inline void optimizedSplitForBLS12_377(mpz_class u[2], const mpz_class& x)
+	static inline void optimizedSplitForBLS12_377(mpz_class1 u[2], const mpz_class1& x)
 	{
 		static const size_t n = 128 / mcl::UnitBitSize;
 		Unit xa[n*2], a[n], b[n];
@@ -666,20 +666,20 @@ struct GLV1 : GLV1T<G1> {
 struct GLV2 {
 	static const int splitN = 4;
 	static size_t rBitSize;
-	static mpz_class B[4][4];
-	static mpz_class v[4];
-	static mpz_class z;
-	static mpz_class abs_z;
+	static mpz_class1 B[4][4];
+	static mpz_class1 v[4];
+	static mpz_class1 z;
+	static mpz_class1 abs_z;
 	static bool isBLS12;
-	static void init(const mpz_class& z, bool isBLS12 = false)
+	static void init(const mpz_class1& z, bool isBLS12 = false)
 	{
-		const mpz_class& r = Fr::getOp().mp;
+		const mpz_class1& r = Fr::getOp().mp;
 		GLV2::z = z;
 		GLV2::abs_z = z < 0 ? -z : z;
 		GLV2::isBLS12 = isBLS12;
 		rBitSize = Fr::getOp().bitSize;
 		rBitSize = (rBitSize + mcl::UnitBitSize - 1) & ~(mcl::UnitBitSize - 1);// a little better size
-		mpz_class z2p1 = z * 2 + 1;
+		mpz_class1 z2p1 = z * 2 + 1;
 		B[0][0] = z + 1;
 		B[0][1] = z;
 		B[0][2] = z;
@@ -700,7 +700,7 @@ struct GLV2 {
 			v[] = [r 0 0 0] * B^(-1) = [2z^2+3z+1, 12z^3+8z^2+z, 6z^3+4z^2+z, -(2z+1)]
 		*/
 		const char *zBN254 = "-4080000000000001";
-		mpz_class t;
+		mpz_class1 t;
 		bool b;
 		mcl::gmp::setStr(&b, t, zBN254, 16);
 		assert(b);
@@ -727,7 +727,7 @@ struct GLV2 {
 	/*
 		u[] = [x, 0, 0, 0] - v[] * x * B
 	*/
-	static void split(mpz_class u[4], mpz_class& x)
+	static void split(mpz_class1 u[4], mpz_class1& x)
 	{
 		Fr::getOp().modp.modp(x, x);
 		if (isBLS12) {
@@ -736,7 +736,7 @@ struct GLV2 {
 				x = u[0] + u[1] z + u[2] z^2 + u[3] z^3
 			*/
 			bool isNeg = false;
-			mpz_class t = x;
+			mpz_class1 t = x;
 			if (t < 0) {
 				t = -t;
 				isNeg = true;
@@ -751,7 +751,7 @@ struct GLV2 {
 			return;
 		}
 		// BN
-		mpz_class t[4];
+		mpz_class1 t[4];
 		for (int i = 0; i < 4; i++) {
 			t[i] = (x * v[i]) >> rBitSize;
 		}
@@ -770,10 +770,10 @@ struct GLV2 {
 };
 
 size_t GLV2::rBitSize = 0;
-mpz_class GLV2::B[4][4];
-mpz_class GLV2::v[4];
-mpz_class GLV2::z;
-mpz_class GLV2::abs_z;
+mpz_class1 GLV2::B[4][4];
+mpz_class1 GLV2::v[4];
+mpz_class1 GLV2::z;
+mpz_class1 GLV2::abs_z;
 bool GLV2::isBLS12 = false;
 
 #endif

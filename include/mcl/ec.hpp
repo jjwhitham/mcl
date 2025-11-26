@@ -1019,7 +1019,7 @@ public:
 		check the order of the elements if verifyOrder_ is true
 	*/
 	static bool verifyOrder_;
-	static mpz_class order_;
+	static mpz_class1 order_;
 	static bool (*mulVecGLV)(EcT& z, const EcT *xVec, const void *yVec, size_t n, bool constTime, size_t b);
 	static void (*mulVecOpti)(EcT& z, EcT *xVec, const Fr *yVec, size_t n, size_t b);
 	static void (*mulEachOpti)(EcT *xVec, const Fr *yVec, size_t n);
@@ -1102,7 +1102,7 @@ public:
 		verify the order of *this is equal to order if order != 0
 		in constructor, set, setStr, operator<<().
 	*/
-	static void setOrder(const mpz_class& order)
+	static void setOrder(const mpz_class1& order)
 	{
 		if (order != 0) {
 			verifyOrder_ = true;
@@ -1256,7 +1256,7 @@ public:
 #endif
 		mulArray(z, x, ua, un, y < 0);
 	}
-	static inline void mul(EcT& z, const EcT& x, const mpz_class& y)
+	static inline void mul(EcT& z, const EcT& x, const mpz_class1& y)
 	{
 		mulArray(z, x, gmp::getUnit(y), gmp::getUnitSize(y), y < 0);
 	}
@@ -1265,7 +1265,7 @@ public:
 	{
 		mul(z, x, y, true);
 	}
-	static inline void mulCT(EcT& z, const EcT& x, const mpz_class& y)
+	static inline void mulCT(EcT& z, const EcT& x, const mpz_class1& y)
 	{
 		mulArray(z, x, gmp::getUnit(y), gmp::getUnitSize(y), y < 0, true);
 	}
@@ -1689,7 +1689,7 @@ public:
 		}
 		yn = bint::getRealSize(y, yn);
 		if (yn <= 1 && mcl::ec::mulSmallInt(z, x, *y, isNegative)) return;
-		mpz_class v;
+		mpz_class1 v;
 		bool b;
 		gmp::setArray(&b, v, y, yn);
 		assert(b); (void)b;
@@ -1726,7 +1726,7 @@ public:
 		generic mul
 		GLV can't be applied in Fp12 - GT
 	*/
-	static inline void mulGeneric(EcT& z, const EcT& x, const mpz_class& y)
+	static inline void mulGeneric(EcT& z, const EcT& x, const mpz_class1& y)
 	{
 		mulArray(z, x, gmp::getUnit(y), gmp::getUnitSize(y), y < 0);
 	}
@@ -1746,7 +1746,7 @@ private:
 		NafArray naf[N];
 		EcT tbl[N][tblSize];
 		size_t maxBit = 0;
-		mpz_class y;
+		mpz_class1 y;
 		for (size_t i = 0; i < n; i++) {
 			bool b;
 			yVec[i].getMpz(&b, y);
@@ -1917,7 +1917,7 @@ template<class Fp> int EcT<Fp>::specialA_;
 template<class Fp> int EcT<Fp>::specialB_;
 template<class Fp> int EcT<Fp>::ioMode_;
 template<class Fp> bool EcT<Fp>::verifyOrder_;
-template<class Fp> mpz_class EcT<Fp>::order_;
+template<class Fp> mpz_class1 EcT<Fp>::order_;
 template<class Fp> bool (*EcT<Fp>::mulVecGLV)(EcT& z, const EcT *xVec, const void *yVec, size_t n, bool constTime, size_t b);
 template<class Fp> void (*EcT<Fp>::mulVecOpti)(EcT& z, EcT *xVec, const Fr *yVec, size_t n, size_t b);
 template<class Fp> bool (*EcT<Fp>::isValidOrderFast)(const EcT& x);

@@ -38,13 +38,13 @@ CYBOZU_TEST_AUTO(modp)
 	};
 	mcl::Modp modp;
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(pTbl); i++) {
-		const mpz_class p(pTbl[i]);
+		const mpz_class1 p(pTbl[i]);
 		std::cout << std::hex << "p=" << p << std::endl;
 		modp.init(p);
 		for (size_t j = 0; j < CYBOZU_NUM_OF_ARRAY(xTbl); j++) {
-			const mpz_class x(xTbl[j]);
+			const mpz_class1 x(xTbl[j]);
 			std::cout << std::hex << "x=" << x << std::endl;
-			mpz_class r1, r2;
+			mpz_class1 r1, r2;
 			r1 = x % p;
 			modp.modp(r2, x);
 			CYBOZU_TEST_EQUAL(r1, r2);

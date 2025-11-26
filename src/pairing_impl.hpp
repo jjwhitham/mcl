@@ -22,7 +22,7 @@
 namespace mcl {
 
 // mapTo
-void mapToInit(const mpz_class& cofactor, const mpz_class &z, int curveType);
+void mapToInit(const mpz_class1& cofactor, const mpz_class1 &z, int curveType);
 
 typedef mcl::FixedArray<int8_t, 128> Int8Vec;
 
@@ -69,12 +69,12 @@ inline void updateLine(Fp6& l, const G1& P)
 
 struct Param {
 	CurveParam cp;
-	mpz_class z;
-	mpz_class abs_z;
+	mpz_class1 z;
+	mpz_class1 abs_z;
 	bool isNegative;
 	bool isBLS12;
-	mpz_class p;
-	mpz_class r;
+	mpz_class1 p;
+	mpz_class1 r;
 	// for G2 Frobenius
 	Fp2 g2;
 	Fp2 g3;
@@ -117,8 +117,8 @@ struct Param {
 			abs_z = z;
 		}
 		if (isBLS12) {
-			mpz_class z2 = z * z;
-			mpz_class z4 = z2 * z2;
+			mpz_class1 z2 = z * z;
+			mpz_class1 z4 = z2 * z2;
 			r = z4 - z2 + 1;
 			p = z - 1;
 			p = p * p * r / 3 + z;
@@ -165,7 +165,7 @@ struct Param {
 		G1::init(0, cp.b, mcl::ec::Jacobi);
 		G2::init(0, twist_b, mcl::ec::Jacobi);
 
-		const mpz_class largest_c = isBLS12 ? abs_z : gmp::abs(z * 6 + 2);
+		const mpz_class1 largest_c = isBLS12 ? abs_z : gmp::abs(z * 6 + 2);
 		useNAF = gmp::getNAF(siTbl, largest_c);
 		precomputedQcoeffSize = getPrecomputeQcoeffSize(siTbl);
 		gmp::getNAF(zReplTbl, gmp::abs(z));

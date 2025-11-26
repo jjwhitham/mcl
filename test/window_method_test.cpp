@@ -32,7 +32,7 @@ CYBOZU_TEST_AUTO(int)
 	pw.mul(Q, -12345);
 	Ec::mul(R, P, -12345);
 	CYBOZU_TEST_EQUAL(Q, R);
-	mpz_class t(para.gx);
+	mpz_class1 t(para.gx);
 	Fr r;
 	r.setMpz(t);
 	pw.mul(Q, t);

@@ -20,11 +20,11 @@ void setRand(Unit *x, size_t n, RG& rg)
 #include "mont.hpp"
 
 template<size_t N>
-void testEdgeOne(const Montgomery& mont, const mpz_class& x1, const mpz_class& x2)
+void testEdgeOne(const Montgomery& mont, const mpz_class1& x1, const mpz_class1& x2)
 {
-	mpz_class mx1 = mont.toMont(x1);
-	mpz_class mx2 = mont.toMont(x2);
-	mpz_class mz1;
+	mpz_class1 mx1 = mont.toMont(x1);
+	mpz_class1 mx2 = mont.toMont(x2);
+	mpz_class1 mz1;
 	mont.mul(mz1, mx1, mx2);
 
 	Unit x1Buf[N] = {};
@@ -40,7 +40,7 @@ void testEdgeOne(const Montgomery& mont, const mpz_class& x1, const mpz_class& x
 		mcl::fp::mulMontT<N>(z2Buf, x1Buf, x2Buf, mont.p);
 		CYBOZU_TEST_EQUAL_ARRAY(z1Buf, z2Buf, N);
 	}
-	mpz_class mz2;
+	mpz_class1 mz2;
 	mcl::gmp::setArray(mz2, z1Buf, N);
 	CYBOZU_TEST_EQUAL(mz1, mz2);
 	Unit xyBuf[N * 2] = {};
@@ -59,11 +59,11 @@ void testEdgeOne(const Montgomery& mont, const mpz_class& x1, const mpz_class& x
 }
 
 template<size_t N>
-void testEdge(const mpz_class& p)
+void testEdge(const mpz_class1& p)
 {
 	Montgomery mont(p);
 	CYBOZU_TEST_EQUAL(mont.N, N);
-	mpz_class tbl[] = { 0, 1, 2, 0x1234568, mont.mR, mont.mp - mont.mR, p-1, p-2, p-3 };
+	mpz_class1 tbl[] = { 0, 1, 2, 0x1234568, mont.mR, mont.mp - mont.mR, p-1, p-2, p-3 };
 	const size_t n = CYBOZU_NUM_OF_ARRAY(tbl);
 	for (size_t i = 1; i < n; i++) {
 		for (size_t j = i; j < n; j++) {
@@ -91,7 +91,7 @@ CYBOZU_TEST_AUTO(limit)
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl4); i++) {
 		printf("p=%s\n", tbl4[i]);
-		mpz_class p;
+		mpz_class1 p;
 		mcl::gmp::setStr(p, tbl4[i], 16);
 		testEdge<4 * adj>(p);
 	}
@@ -102,7 +102,7 @@ CYBOZU_TEST_AUTO(limit)
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl6); i++) {
 		printf("p=%s\n", tbl6[i]);
-		mpz_class p;
+		mpz_class1 p;
 		mcl::gmp::setStr(p, tbl6[i], 16);
 		testEdge<6 * adj>(p);
 	}

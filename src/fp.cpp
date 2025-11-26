@@ -324,7 +324,7 @@ static void initInvTbl(Op& op)
 		Unit *tbl = op.invTbl.data();
 		memset(tbl, 0, sizeof(Unit) * N);
 		tbl[0] = 1;
-		mpz_class half = (op.mp + 1) >> 1;
+		mpz_class1 half = (op.mp + 1) >> 1;
 		bool b;
 		mcl::gmp::getArray(&b, tbl + N, N, half);
 		assert(b); (void)b;
@@ -340,7 +340,7 @@ static bool initForMont(Op& op, const Unit *p, Mode mode)
 	const size_t N = op.N;
 	bool b;
 	{
-		mpz_class t = 1, R;
+		mpz_class1 t = 1, R;
 		gmp::getArray(&b, op.one, N, t);
 		if (!b) return false;
 		R = (t << (N * UnitBitSize)) % op.mp;
@@ -379,7 +379,7 @@ static bool initForMont(Op& op, const Unit *p, Mode mode)
 	return true;
 }
 
-bool Op::init(const mpz_class& _p, int _u, int _xi_a, int tag, size_t sizeofF)
+bool Op::init(const mpz_class1& _p, int _u, int _xi_a, int tag, size_t sizeofF)
 {
 	// The following check is performed to verify that there is no inconsistency
 	// between the values of MCL_FP_BIT and MCL_FR_BIT at library compilation time and usage time.
@@ -455,7 +455,7 @@ bool Op::init(const mpz_class& _p, int _u, int _xi_a, int tag, size_t sizeofF)
 		// use fastMode for special primes
 		for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
 			bool b;
-			mpz_class target;
+			mpz_class1 target;
 			gmp::setStr(&b, target, tbl[i].str);
 			if (b && mp == target) {
 				primeMode = tbl[i].mode;
@@ -469,7 +469,7 @@ bool Op::init(const mpz_class& _p, int _u, int _xi_a, int tag, size_t sizeofF)
 	if (mode == FP_XBYAK || mode != FP_LLVM) {
 		const char *secp256k1Str = "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f";
 		bool b;
-		mpz_class secp256k1;
+		mpz_class1 secp256k1;
 		gmp::setStr(&b, secp256k1, secp256k1Str);
 		if (b && mp == secp256k1) {
 			primeMode = PM_SECP256K1;

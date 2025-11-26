@@ -171,7 +171,7 @@ struct Op {
 	*/
 	Unit rp;
 	Unit p[maxUnitSize];
-	mpz_class mp;
+	mpz_class1 mp;
 	uint32_t pmod4;
 	mcl::SquareRoot sq;
 	CYBOZU_ALIGN(8) char im[sizeof(mcl::inv::InvModT<maxUnitSize>)];
@@ -364,7 +364,7 @@ struct Op {
 		*/
 		fp_mul(y, x, R2, p);
 	}
-	MCL_DLL_API bool init(const mpz_class& p, int u, int xi_a, int tag, size_t sizeofF);
+	MCL_DLL_API bool init(const mpz_class1& p, int u, int xi_a, int tag, size_t sizeofF);
 private:
 	Op(const Op&);
 	void operator=(const Op&);

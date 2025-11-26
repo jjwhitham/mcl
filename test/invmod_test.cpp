@@ -6,11 +6,11 @@ template<int N>
 void test(const char *Mstr)
 {
 	printf("p=%s\n", Mstr);
-	mpz_class M;
+	mpz_class1 M;
 	mcl::gmp::setStr(M, Mstr, 16);
 	mcl::inv::InvModT<N> im;
 	mcl::inv::init(im, M);
-	mpz_class x, y, z;
+	mpz_class1 x, y, z;
 	x = 1;
 	for (int i = 0; i < 10000; i++) {
 		mcl::gmp::invMod(y, x, M);

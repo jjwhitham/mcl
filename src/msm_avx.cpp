@@ -796,10 +796,10 @@ struct FpM : FpMT<FpM, Vmask, Vec> {
 		z.setFpA(v);
 	}
 #ifdef MCL_MSM_TEST
-	void set(const mpz_class& x, size_t i);
-	void set(const mpz_class& x);
-	mpz_class getRaw(size_t i) const;
-	mpz_class get(size_t i) const;
+	void set(const mpz_class1& x, size_t i);
+	void set(const mpz_class1& x);
+	mpz_class1 getRaw(size_t i) const;
+	mpz_class1 get(size_t i) const;
 #endif
 };
 
@@ -1663,7 +1663,7 @@ using namespace mcl::bn;
 using namespace mcl::msm;
 
 template<size_t N, int w = W>
-inline void toArray(Unit x[N], const mpz_class& mx)
+inline void toArray(Unit x[N], const mpz_class1& mx)
 {
 	const Unit mask = getMask(w);
 	Unit tmp[N];
@@ -1676,9 +1676,9 @@ inline void toArray(Unit x[N], const mpz_class& mx)
 }
 
 template<size_t N>
-inline mpz_class fromArray(const Unit x[N])
+inline mpz_class1 fromArray(const Unit x[N])
 {
-	mpz_class mx;
+	mpz_class1 mx;
 	mcl::gmp::setUnit(mx, x[N-1]);
 	for (size_t i = 1; i < N; i++) {
 		mx <<= W;
@@ -1690,19 +1690,19 @@ inline mpz_class fromArray(const Unit x[N])
 class Montgomery {
 	Unit v_[N];
 public:
-	mpz_class mp;
-	mpz_class mR; // (1 << (N * 64)) % p
-	mpz_class mR2; // (R * R) % p
+	mpz_class1 mp;
+	mpz_class1 mR; // (1 << (N * 64)) % p
+	mpz_class1 mR2; // (R * R) % p
 	Unit rp; // rp * p = -1 mod M = 1 << 64
 	const Unit *p;
 	bool isFullBit;
 	Montgomery() {}
-	static Unit getLow(const mpz_class& x)
+	static Unit getLow(const mpz_class1& x)
 	{
 		if (x == 0) return 0;
 		return mcl::gmp::getUnit(x, 0) & g_mask;
 	}
-	void init(const mpz_class& _p)
+	void init(const mpz_class1& _p)
 	{
 		mp = _p;
 		mR = 1;
@@ -1714,27 +1714,27 @@ public:
 		isFullBit = p[N-1] >> (W-1);
 	}
 
-	mpz_class toMont(const mpz_class& x) const
+	mpz_class1 toMont(const mpz_class1& x) const
 	{
-		mpz_class y;
+		mpz_class1 y;
 		mul(y, x, mR2);
 		return y;
 	}
-	mpz_class fromMont(const mpz_class& x) const
+	mpz_class1 fromMont(const mpz_class1& x) const
 	{
-		mpz_class y;
+		mpz_class1 y;
 		mul(y, x, 1);
 		return y;
 	}
 
-	void mul(mpz_class& z, const mpz_class& x, const mpz_class& y) const
+	void mul(mpz_class1& z, const mpz_class1& x, const mpz_class1& y) const
 	{
 		mod(z, x * y);
 	}
-	void mod(mpz_class& z, const mpz_class& xy) const
+	void mod(mpz_class1& z, const mpz_class1& xy) const
 	{
 		z = xy;
-		mpz_class t;
+		mpz_class1 t;
 		for (size_t i = 0; i < N; i++) {
 			Unit q = (getLow(z) * rp) & g_mask;
 			mcl::gmp::setUnit(t, q);
@@ -1761,31 +1761,31 @@ void dump(const FpM& x, const char *msg = nullptr, size_t pos = size_t(-1))
 	}
 }
 
-void FpM::set(const mpz_class& x, size_t i)
+void FpM::set(const mpz_class1& x, size_t i)
 {
-	mpz_class r = g_mont.toMont(x);
+	mpz_class1 r = g_mont.toMont(x);
 	Unit rv[N];
 	toArray<N>(rv, r);
 	::set(v, i, rv);
 }
-void FpM::set(const mpz_class& x)
+void FpM::set(const mpz_class1& x)
 {
-	mpz_class r = g_mont.toMont(x);
+	mpz_class1 r = g_mont.toMont(x);
 	Unit rv[N];
 	toArray<N>(rv, r);
 	for (size_t i = 0; i < M; i++) {
 		::set(v, i, rv);
 	}
 }
-mpz_class FpM::getRaw(size_t i) const
+mpz_class1 FpM::getRaw(size_t i) const
 {
 	Unit x[N];
 	::get(x, v, i);
 	return fromArray<N>(x);
 }
-mpz_class FpM::get(size_t i) const
+mpz_class1 FpM::get(size_t i) const
 {
-	mpz_class r = getRaw(i);
+	mpz_class1 r = getRaw(i);
 	return g_mont.fromMont(r);
 }
 
@@ -2415,7 +2415,7 @@ CYBOZU_TEST_AUTO(mulEach_special)
 	const size_t n = 8;
 	CYBOZU_ALIGN(64) G1 P[n], Q[n], R[n];
 	Fr x[n];
-	mpz_class L;
+	mpz_class1 L;
 	for (size_t i = 0; i < n; i++) P[i].clear();
 	mcl::hashAndMapToG1(P[0], "abc");
 	x[0].setHashOf("abc", 3);
@@ -2428,16 +2428,16 @@ CYBOZU_TEST_AUTO(mulEach_special)
 	G1::mul(R[0], P[0], x[0]);
 	G1::mulEach(Q, x, 8);
 	CYBOZU_TEST_EQUAL(R[0], Q[0]);
-	mpz_class tbl[] = {
+	mpz_class1 tbl[] = {
 		0,
 		1,
 		L,
 	};
 	cybozu::XorShift rg;
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		const mpz_class& a = tbl[i];
+		const mpz_class1& a = tbl[i];
 		for (size_t j = 0; j < CYBOZU_NUM_OF_ARRAY(tbl); j++) {
-			const mpz_class& b = tbl[j];
+			const mpz_class1& b = tbl[j];
 			setParam(P, x, n, rg);
 			x[0].setMpz(a * L + b);
 			for (size_t k = 0; k < 8; k++) {

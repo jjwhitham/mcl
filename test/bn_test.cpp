@@ -216,7 +216,7 @@ void testFp12pow(const G1& P, const G2& Q)
 	pairing(e, P, Q);
 	cybozu::XorShift rg;
 	for (int i = -10; i < 10; i++) {
-		mpz_class xm = i;
+		mpz_class1 xm = i;
 		Fp12::pow(e1, e, i);
 		Fp12::powGeneric(e2, e, xm);
 		CYBOZU_TEST_EQUAL(e1, e2);
@@ -224,7 +224,7 @@ void testFp12pow(const G1& P, const G2& Q)
 	for (int i = 0; i < 10; i++) {
 		Fr x;
 		x.setRand(rg);
-		mpz_class xm = x.getMpz();
+		mpz_class1 xm = x.getMpz();
 		Fp12::pow(e2, e, x);
 		Fp12::powGeneric(e1, e, xm);
 		CYBOZU_TEST_EQUAL(e1, e2);
@@ -235,8 +235,8 @@ void testMillerLoop2(const G1& P1, const G2& Q1)
 {
 	puts("testMillerLoop2");
 	Fp12 e1, e2, e3;
-	mpz_class c1("12342342423442");
-	mpz_class c2("329428049820348209482");
+	mpz_class1 c1("12342342423442");
+	mpz_class1 c2("329428049820348209482");
 	G2 Q2;
 	G1 P2;
 	G2::mul(Q2, Q1, c1);
@@ -343,7 +343,7 @@ void testPairing(const G1& P, const G2& Q, const char *eStr)
 #else
 	const int count = 1000;
 #endif
-	mpz_class a;
+	mpz_class1 a;
 	cybozu::XorShift rg;
 	for (int i = 0; i < count; i++) {
 		Fr r;

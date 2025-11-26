@@ -102,11 +102,11 @@ size_t invVecT(Tout& y, Tin& x, size_t n, size_t N = 1024)
 
 namespace fp {
 
-typedef void (*getMpzAtType)(mpz_class&, const void *, size_t);
+typedef void (*getMpzAtType)(mpz_class1&, const void *, size_t);
 typedef void (*getUnitAtType)(Unit *, const void *, size_t);
 
 template<class F>
-void getMpzAtT(mpz_class& v, const void *_xVec, size_t i)
+void getMpzAtT(mpz_class1& v, const void *_xVec, size_t i)
 {
 	const F* xVec = (const F*)_xVec;
 	bool b;
@@ -270,7 +270,7 @@ struct Operator : public E {
 #endif
 		powArray(z, x, ua, un, y < 0);
 	}
-	static void pow(T& z, const T& x, const mpz_class& y)
+	static void pow(T& z, const T& x, const mpz_class1& y)
 	{
 		powArray(z, x, gmp::getUnit(y), gmp::getUnitSize(y), y < 0);
 	}
@@ -281,7 +281,7 @@ struct Operator : public E {
 		y.getBlock(b);
 		powArray(z, x, b.p, b.n);
 	}
-	static void powGeneric(T& z, const T& x, const mpz_class& y)
+	static void powGeneric(T& z, const T& x, const mpz_class1& y)
 	{
 		powArray(z, x, gmp::getUnit(y), gmp::getUnitSize(y), y < 0);
 	}

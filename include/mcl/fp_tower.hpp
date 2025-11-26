@@ -61,15 +61,15 @@ public:
 		load(&b, is, ioMode);
 		if (!b) throw cybozu::Exception("FpDbl:load") << ioMode;
 	}
-	void getMpz(mpz_class& x) const
+	void getMpz(mpz_class1& x) const
 	{
 		bool b;
 		getMpz(&b, x);
 		if (!b) throw cybozu::Exception("FpDbl:getMpz");
 	}
-	mpz_class getMpz() const
+	mpz_class1 getMpz() const
 	{
-		mpz_class x;
+		mpz_class1 x;
 		getMpz(x);
 		return x;
 	}
@@ -90,7 +90,7 @@ public:
 		return *this;
 	}
 	// QQQ : does not check range of x strictly(use for debug)
-	void setMpz(const mpz_class& x)
+	void setMpz(const mpz_class1& x)
 	{
 		assert(x >= 0);
 		const size_t xn = gmp::getUnitSize(x);
@@ -102,7 +102,7 @@ public:
 		memcpy(v_, gmp::getUnit(x), xn * sizeof(Unit));
 		memset(v_ + xn, 0, (N2 - xn) * sizeof(Unit));
 	}
-	void getMpz(bool *pb, mpz_class& x) const
+	void getMpz(bool *pb, mpz_class1& x) const
 	{
 		gmp::setArray(pb, x, v_, Fp::op_.N * 2);
 	}
@@ -1439,7 +1439,7 @@ private:
 		NafArray naf[N];
 		Fp12 tbl[N][tblSize];
 		size_t maxBit = 0;
-		mpz_class y;
+		mpz_class1 y;
 		for (size_t i = 0; i < n; i++) {
 			bool b;
 			yVec[i].getMpz(&b, y);

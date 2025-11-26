@@ -113,7 +113,7 @@ void testFpAdd(const char *pStr)
 {
 	printf("testFpAdd p=%s, N=%zd\n", pStr, N);
 	bool b;
-	Fp::init(&b, 1, mpz_class(pStr));
+	Fp::init(&b, 1, mpz_class1(pStr));
 	Fp2::init(&b);
 	const Unit *p = Fp::getOp().p;
 	bool isNF = !Fp::getOp().isFullBit;
@@ -198,7 +198,7 @@ void testFpSub(const char *pStr)
 {
 	printf("testFpSub p=%s, N=%zd\n", pStr, N);
 	bool b;
-	Fp::init(&b, 1, mpz_class(pStr));
+	Fp::init(&b, 1, mpz_class1(pStr));
 	const Unit *p = Fp::getOp().p;
 	bint::void_pppp subA = get_fp_subA(N);
 	bint::void_pppp subL = get_llvm_fp_sub(N);

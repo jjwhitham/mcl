@@ -107,7 +107,7 @@ Unit getLowMask(const SintT<N>& x)
 }
 
 template<int N2>
-void toSint(SintT<N2>& y, const mpz_class& x)
+void toSint(SintT<N2>& y, const mpz_class1& x)
 {
 	const size_t n = mcl::gmp::getUnitSize(x);
 	const Unit *p = mcl::gmp::getUnit(x);
@@ -118,7 +118,7 @@ void toSint(SintT<N2>& y, const mpz_class& x)
 	y.sign = x < 0;
 }
 template<int N2>
-void toMpz(mpz_class& y, const SintT<N2>& x)
+void toMpz(mpz_class1& y, const SintT<N2>& x)
 {
 	mcl::gmp::setArray(y, x.v, N2);
 	if (x.sign) y = -y;
@@ -264,7 +264,7 @@ void exec(const InvModT<N>& im, Unit *py, const Unit *px)
 }
 
 template<int N>
-void exec(const InvModT<N>& im, mpz_class& y, const mpz_class& x)
+void exec(const InvModT<N>& im, mpz_class1& y, const mpz_class1& x)
 {
 	Unit ux[N], uy[N];
 	mcl::gmp::getArray(ux, N, x);
@@ -273,12 +273,12 @@ void exec(const InvModT<N>& im, mpz_class& y, const mpz_class& x)
 }
 
 template<int N>
-void init(InvModT<N>& invMod, const mpz_class& mM)
+void init(InvModT<N>& invMod, const mpz_class1& mM)
 {
 	toSint(invMod.M, mM);
 	invMod.lowM = getLow(invMod.M);
-	mpz_class inv;
-	mpz_class mod = mpz_class(1) << modL;
+	mpz_class1 inv;
+	mpz_class1 mod = mpz_class1(1) << modL;
 	mcl::gmp::invMod(inv, mM, mod);
 	invMod.Mi = mcl::gmp::getUnit(inv)[0] & MASK;
 }

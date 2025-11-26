@@ -72,7 +72,7 @@ void Fp2::init(bool *pb)
 	Fp2Dbl::init();
 	// call init before Fp2::pow because FpDbl is used in Fp2
 	const Fp2 xi(op.xi_a, 1);
-	const mpz_class& p = Fp::getOp().mp;
+	const mpz_class1& p = Fp::getOp().mp;
 	Fp::pow(u_pm1o2, int(op.u), (p - 1) / 2);
 	Fp2::pow(g[0], xi, (p - 1) / 6); // g = xi^((p-1)/6)
 	for (size_t i = 1; i < gN; i++) {

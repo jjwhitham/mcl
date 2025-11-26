@@ -123,7 +123,7 @@ public:
 		xi_a is used for Fp2::mul_xi(), where xi = xi_a + i and i^2 = -u
 		if u = 0 then asm functions for Fp2 are not generated.
 	*/
-	static inline void init(bool *pb, const mpz_class& p, int u = 0, int xi_a = 0)
+	static inline void init(bool *pb, const mpz_class1& p, int u = 0, int xi_a = 0)
 	{
 		*pb = op_.init(p, u, xi_a, tag, sizeof(FpT));
 #ifdef MCL_DUMP_JIT
@@ -137,7 +137,7 @@ public:
 			one.toMont();
 		}
 		{ // set half
-			mpz_class half = (op_.mp + 1) / 2;
+			mpz_class1 half = (op_.mp + 1) / 2;
 			gmp::getArray(pb, op_.half, op_.N, half);
 			if (!*pb) return;
 		}
@@ -165,7 +165,7 @@ public:
 	}
 	static inline void init(bool *pb, const char *mstr, int u = 0, int xi_a = 0)
 	{
-		mpz_class p;
+		mpz_class1 p;
 		gmp::setStr(pb, p, mstr);
 		if (!*pb) return;
 		init(pb, p, u, xi_a);
@@ -370,7 +370,7 @@ public:
 			*pb = false;
 			return;
 		}
-		mpz_class mx;
+		mpz_class1 mx;
 		gmp::setArray(pb, mx, x, n);
 		if (!*pb) return;
 #ifdef MCL_USE_VINT
@@ -501,13 +501,13 @@ public:
 		uint32_t size = op_.hash(buf, static_cast<uint32_t>(sizeof(buf)), msg, static_cast<uint32_t>(msgSize));
 		setArrayMask(buf, size);
 	}
-	void getMpz(bool *pb, mpz_class& x) const
+	void getMpz(bool *pb, mpz_class1& x) const
 	{
 		fp::Block b;
 		getBlock(b);
 		gmp::setArray(pb, x, b.p, b.n);
 	}
-	void setMpz(bool *pb, const mpz_class& x)
+	void setMpz(bool *pb, const mpz_class1& x)
 	{
 		if (x < 0) {
 			*pb = false;
@@ -714,7 +714,7 @@ public:
 	}
 #endif
 #ifndef CYBOZU_DONT_USE_EXCEPTION
-	static inline void init(const mpz_class& p, int u = 0, int xi_a = 0)
+	static inline void init(const mpz_class1& p, int u = 0, int xi_a = 0)
 	{
 		bool b;
 		init(&b, p, u, xi_a);
@@ -750,7 +750,7 @@ public:
 		setArray(&b, x, n);
 		if (!b) throw cybozu::Exception("Fp:setArray");
 	}
-	void setMpz(const mpz_class& x)
+	void setMpz(const mpz_class1& x)
 	{
 		bool b;
 		setMpz(&b, x);
@@ -770,15 +770,15 @@ public:
 		if (!b) throw cybozu::Exception("Fp:getInt64:large value");
 		return v;
 	}
-	void getMpz(mpz_class& x) const
+	void getMpz(mpz_class1& x) const
 	{
 		bool b;
 		getMpz(&b, x);
 		if (!b) throw cybozu::Exception("Fp:getMpz");
 	}
-	mpz_class getMpz() const
+	mpz_class1 getMpz() const
 	{
-		mpz_class x;
+		mpz_class1 x;
 		getMpz(x);
 		return x;
 	}

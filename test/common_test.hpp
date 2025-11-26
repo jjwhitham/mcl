@@ -254,7 +254,7 @@ void testPow()
 	Fp x, z1, z2;
 	x.setByCSPRNG(rg);
 	z1 = 1;
-	mpz_class my;
+	mpz_class1 my;
 	for (mcl::Unit y = 0; y < 100; y++) {
 //		Fp::pow(z2, x, y);
 //		CYBOZU_TEST_EQUAL(z1, z2);

@@ -414,7 +414,7 @@ struct Test {
 
 		Fp x(para.gx);
 		for (int i = 0; i < 100; i++) {
-			mpz_class mx = x.getMpz();
+			mpz_class1 mx = x.getMpz();
 			int ret = mcl::gmp::legendre(mx, Fp::getOp().mp);
 			Fp y;
 			if (Fp::squareRoot(y, x)) {

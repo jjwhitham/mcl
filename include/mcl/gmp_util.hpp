@@ -29,7 +29,7 @@
 #endif
 #ifdef MCL_USE_VINT
 #include <mcl/vint.hpp>
-typedef mcl::Vint mpz_class;
+typedef mcl::Vint mpz_class1;
 #else
 #include <gmpxx.h>
 #include <mcl/bint.hpp>
@@ -46,12 +46,12 @@ namespace mcl {
 
 namespace gmp {
 
-typedef mpz_class ImplType;
+typedef mpz_class1 ImplType;
 
 // z = [buf[n-1]:..:buf[1]:buf[0]]
 // eg. buf[] = {0x12345678, 0xaabbccdd}; => z = 0xaabbccdd12345678;
 template<class T>
-void setArray(bool *pb, mpz_class& z, const T *buf, size_t n)
+void setArray(bool *pb, mpz_class1& z, const T *buf, size_t n)
 {
 #ifdef MCL_USE_VINT
 	z.setArray(pb, buf, n);
@@ -65,7 +65,7 @@ void setArray(bool *pb, mpz_class& z, const T *buf, size_t n)
 	buf[size, maxSize) with zero
 */
 template<class T>
-void getArray(bool *pb, T *buf, size_t maxSize, const mpz_class& x)
+void getArray(bool *pb, T *buf, size_t maxSize, const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	if (x.isNegative()) {
@@ -84,7 +84,7 @@ void getArray(bool *pb, T *buf, size_t maxSize, const mpz_class& x)
 #endif
 	*pb = fp::convertArrayAsLE(buf, maxSize, src, n);
 }
-inline void set(mpz_class& z, uint64_t x)
+inline void set(mpz_class1& z, uint64_t x)
 {
 	bool b;
 	setArray(&b, z, &x, 1);
@@ -92,7 +92,7 @@ inline void set(mpz_class& z, uint64_t x)
 	(void)b;
 }
 // z = x
-inline void setUnit(mpz_class& z, Unit x)
+inline void setUnit(mpz_class1& z, Unit x)
 {
 #ifdef MCL_GMP_CANT_USE_UINT
 	set(z, x);
@@ -102,10 +102,10 @@ inline void setUnit(mpz_class& z, Unit x)
 }
 
 // z += x
-inline void addUnit(mpz_class& z, Unit x)
+inline void addUnit(mpz_class1& z, Unit x)
 {
 #ifdef MCL_GMP_CANT_USE_UINT
-	mpz_class t;
+	mpz_class1 t;
 	setUnit(t, x);
 	z += t;
 #else
@@ -113,7 +113,7 @@ inline void addUnit(mpz_class& z, Unit x)
 #endif
 }
 
-inline void setStr(bool *pb, mpz_class& z, const char *str, int base = 0)
+inline void setStr(bool *pb, mpz_class1& z, const char *str, int base = 0)
 {
 #ifdef MCL_USE_VINT
 	z.setStr(pb, str, base);
@@ -126,7 +126,7 @@ inline void setStr(bool *pb, mpz_class& z, const char *str, int base = 0)
 	set buf with string terminated by '\0'
 	return strlen(buf) if success else 0
 */
-inline size_t getStr(char *buf, size_t bufSize, const mpz_class& z, int base = 10)
+inline size_t getStr(char *buf, size_t bufSize, const mpz_class1& z, int base = 10)
 {
 #ifdef MCL_USE_VINT
 	return z.getStr(buf, bufSize, base);
@@ -140,7 +140,7 @@ inline size_t getStr(char *buf, size_t bufSize, const mpz_class& z, int base = 1
 }
 
 #ifndef CYBOZU_DONT_USE_STRING
-inline void getStr(std::string& str, const mpz_class& z, int base = 10)
+inline void getStr(std::string& str, const mpz_class1& z, int base = 10)
 {
 #ifdef MCL_USE_VINT
 	z.getStr(str, base);
@@ -148,7 +148,7 @@ inline void getStr(std::string& str, const mpz_class& z, int base = 10)
 	str = z.get_str(base);
 #endif
 }
-inline std::string getStr(const mpz_class& z, int base = 10)
+inline std::string getStr(const mpz_class1& z, int base = 10)
 {
 	std::string s;
 	gmp::getStr(s, z, base);
@@ -156,7 +156,7 @@ inline std::string getStr(const mpz_class& z, int base = 10)
 }
 #endif
 
-inline void add(mpz_class& z, const mpz_class& x, const mpz_class& y)
+inline void add(mpz_class1& z, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::add(z, x, y);
@@ -165,32 +165,32 @@ inline void add(mpz_class& z, const mpz_class& x, const mpz_class& y)
 #endif
 }
 #ifndef MCL_USE_VINT
-inline void add(mpz_class& z, const mpz_class& x, unsigned int y)
+inline void add(mpz_class1& z, const mpz_class1& x, unsigned int y)
 {
 	mpz_add_ui(z.get_mpz_t(), x.get_mpz_t(), y);
 }
-inline void sub(mpz_class& z, const mpz_class& x, unsigned int y)
+inline void sub(mpz_class1& z, const mpz_class1& x, unsigned int y)
 {
 	mpz_sub_ui(z.get_mpz_t(), x.get_mpz_t(), y);
 }
-inline void mul(mpz_class& z, const mpz_class& x, unsigned int y)
+inline void mul(mpz_class1& z, const mpz_class1& x, unsigned int y)
 {
 	mpz_mul_ui(z.get_mpz_t(), x.get_mpz_t(), y);
 }
-inline void div(mpz_class& q, const mpz_class& x, unsigned int y)
+inline void div(mpz_class1& q, const mpz_class1& x, unsigned int y)
 {
 	mpz_div_ui(q.get_mpz_t(), x.get_mpz_t(), y);
 }
-inline void mod(mpz_class& r, const mpz_class& x, unsigned int m)
+inline void mod(mpz_class1& r, const mpz_class1& x, unsigned int m)
 {
 	mpz_mod_ui(r.get_mpz_t(), x.get_mpz_t(), m);
 }
-inline int compare(const mpz_class& x, int y)
+inline int compare(const mpz_class1& x, int y)
 {
 	return mpz_cmp_si(x.get_mpz_t(), y);
 }
 #endif
-inline void sub(mpz_class& z, const mpz_class& x, const mpz_class& y)
+inline void sub(mpz_class1& z, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::sub(z, x, y);
@@ -198,7 +198,7 @@ inline void sub(mpz_class& z, const mpz_class& x, const mpz_class& y)
 	mpz_sub(z.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline void mul(mpz_class& z, const mpz_class& x, const mpz_class& y)
+inline void mul(mpz_class1& z, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::mul(z, x, y);
@@ -206,7 +206,7 @@ inline void mul(mpz_class& z, const mpz_class& x, const mpz_class& y)
 	mpz_mul(z.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline void sqr(mpz_class& z, const mpz_class& x)
+inline void sqr(mpz_class1& z, const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	Vint::mul(z, x, x);
@@ -214,7 +214,7 @@ inline void sqr(mpz_class& z, const mpz_class& x)
 	mpz_mul(z.get_mpz_t(), x.get_mpz_t(), x.get_mpz_t());
 #endif
 }
-inline void divmod(mpz_class& q, mpz_class& r, const mpz_class& x, const mpz_class& y)
+inline void divmod(mpz_class1& q, mpz_class1& r, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::divMod(&q, r, x, y);
@@ -222,7 +222,7 @@ inline void divmod(mpz_class& q, mpz_class& r, const mpz_class& x, const mpz_cla
 	mpz_divmod(q.get_mpz_t(), r.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline void div(mpz_class& q, const mpz_class& x, const mpz_class& y)
+inline void div(mpz_class1& q, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::div(q, x, y);
@@ -230,7 +230,7 @@ inline void div(mpz_class& q, const mpz_class& x, const mpz_class& y)
 	mpz_div(q.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline void mod(mpz_class& r, const mpz_class& x, const mpz_class& m)
+inline void mod(mpz_class1& r, const mpz_class1& x, const mpz_class1& m)
 {
 #ifdef MCL_USE_VINT
 	Vint::mod(r, x, m);
@@ -238,7 +238,7 @@ inline void mod(mpz_class& r, const mpz_class& x, const mpz_class& m)
 	mpz_mod(r.get_mpz_t(), x.get_mpz_t(), m.get_mpz_t());
 #endif
 }
-inline void clear(mpz_class& z)
+inline void clear(mpz_class1& z)
 {
 #ifdef MCL_USE_VINT
 	z.clear();
@@ -246,7 +246,7 @@ inline void clear(mpz_class& z)
 	mpz_set_ui(z.get_mpz_t(), 0);
 #endif
 }
-inline bool isZero(const mpz_class& z)
+inline bool isZero(const mpz_class1& z)
 {
 #ifdef MCL_USE_VINT
 	return z.isZero();
@@ -254,7 +254,7 @@ inline bool isZero(const mpz_class& z)
 	return mpz_sgn(z.get_mpz_t()) == 0;
 #endif
 }
-inline bool isNegative(const mpz_class& z)
+inline bool isNegative(const mpz_class1& z)
 {
 #ifdef MCL_USE_VINT
 	return z.isNegative();
@@ -262,7 +262,7 @@ inline bool isNegative(const mpz_class& z)
 	return mpz_sgn(z.get_mpz_t()) < 0;
 #endif
 }
-inline void neg(mpz_class& z, const mpz_class& x)
+inline void neg(mpz_class1& z, const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	Vint::neg(z, x);
@@ -270,7 +270,7 @@ inline void neg(mpz_class& z, const mpz_class& x)
 	mpz_neg(z.get_mpz_t(), x.get_mpz_t());
 #endif
 }
-inline int compare(const mpz_class& x, const mpz_class & y)
+inline int compare(const mpz_class1& x, const mpz_class1 & y)
 {
 #ifdef MCL_USE_VINT
 	return Vint::compare(x, y);
@@ -279,7 +279,7 @@ inline int compare(const mpz_class& x, const mpz_class & y)
 #endif
 }
 template<class T>
-void addMod(mpz_class& z, const mpz_class& x, const T& y, const mpz_class& m)
+void addMod(mpz_class1& z, const mpz_class1& x, const T& y, const mpz_class1& m)
 {
 	add(z, x, y);
 	if (compare(z, m) >= 0) {
@@ -287,25 +287,25 @@ void addMod(mpz_class& z, const mpz_class& x, const T& y, const mpz_class& m)
 	}
 }
 template<class T>
-void subMod(mpz_class& z, const mpz_class& x, const T& y, const mpz_class& m)
+void subMod(mpz_class1& z, const mpz_class1& x, const T& y, const mpz_class1& m)
 {
 	sub(z, x, y);
 	if (!isNegative(z)) return;
 	add(z, z, m);
 }
 template<class T>
-void mulMod(mpz_class& z, const mpz_class& x, const T& y, const mpz_class& m)
+void mulMod(mpz_class1& z, const mpz_class1& x, const T& y, const mpz_class1& m)
 {
 	mul(z, x, y);
 	mod(z, z, m);
 }
-inline void sqrMod(mpz_class& z, const mpz_class& x, const mpz_class& m)
+inline void sqrMod(mpz_class1& z, const mpz_class1& x, const mpz_class1& m)
 {
 	sqr(z, x);
 	mod(z, z, m);
 }
 // z = x^y (y >= 0)
-inline void pow(mpz_class& z, const mpz_class& x, unsigned int y)
+inline void pow(mpz_class1& z, const mpz_class1& x, unsigned int y)
 {
 #ifdef MCL_USE_VINT
 	Vint::pow(z, x, y);
@@ -314,7 +314,7 @@ inline void pow(mpz_class& z, const mpz_class& x, unsigned int y)
 #endif
 }
 // z = x^y mod m (y >=0)
-inline void powMod(mpz_class& z, const mpz_class& x, const mpz_class& y, const mpz_class& m)
+inline void powMod(mpz_class1& z, const mpz_class1& x, const mpz_class1& y, const mpz_class1& m)
 {
 #ifdef MCL_USE_VINT
 	Vint::powMod(z, x, y, m);
@@ -323,7 +323,7 @@ inline void powMod(mpz_class& z, const mpz_class& x, const mpz_class& y, const m
 #endif
 }
 // z = 1/x mod m
-inline void invMod(mpz_class& z, const mpz_class& x, const mpz_class& m)
+inline void invMod(mpz_class1& z, const mpz_class1& x, const mpz_class1& m)
 {
 #ifdef MCL_USE_VINT
 	Vint::invMod(z, x, m);
@@ -332,7 +332,7 @@ inline void invMod(mpz_class& z, const mpz_class& x, const mpz_class& m)
 #endif
 }
 // z = lcm(x, y)
-inline void lcm(mpz_class& z, const mpz_class& x, const mpz_class& y)
+inline void lcm(mpz_class1& z, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::lcm(z, x, y);
@@ -340,14 +340,14 @@ inline void lcm(mpz_class& z, const mpz_class& x, const mpz_class& y)
 	mpz_lcm(z.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline mpz_class lcm(const mpz_class& x, const mpz_class& y)
+inline mpz_class1 lcm(const mpz_class1& x, const mpz_class1& y)
 {
-	mpz_class z;
+	mpz_class1 z;
 	lcm(z, x, y);
 	return z;
 }
 // z = gcd(x, y)
-inline void gcd(mpz_class& z, const mpz_class& x, const mpz_class& y)
+inline void gcd(mpz_class1& z, const mpz_class1& x, const mpz_class1& y)
 {
 #ifdef MCL_USE_VINT
 	Vint::gcd(z, x, y);
@@ -355,9 +355,9 @@ inline void gcd(mpz_class& z, const mpz_class& x, const mpz_class& y)
 	mpz_gcd(z.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 #endif
 }
-inline mpz_class gcd(const mpz_class& x, const mpz_class& y)
+inline mpz_class1 gcd(const mpz_class1& x, const mpz_class1& y)
 {
-	mpz_class z;
+	mpz_class1 z;
 	gcd(z, x, y);
 	return z;
 }
@@ -366,7 +366,7 @@ inline mpz_class gcd(const mpz_class& x, const mpz_class& y)
 	return  1 if x^2 = a mod p for some x
 	return -1 if x^2 != a mod p for any x
 */
-inline int legendre(const mpz_class& a, const mpz_class& p)
+inline int legendre(const mpz_class1& a, const mpz_class1& p)
 {
 #ifdef MCL_USE_VINT
 	return Vint::jacobi(a, p);
@@ -374,7 +374,7 @@ inline int legendre(const mpz_class& a, const mpz_class& p)
 	return mpz_legendre(a.get_mpz_t(), p.get_mpz_t());
 #endif
 }
-inline bool isPrime(bool *pb, const mpz_class& x)
+inline bool isPrime(bool *pb, const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	return x.isPrime(pb, 32);
@@ -383,7 +383,7 @@ inline bool isPrime(bool *pb, const mpz_class& x)
 	return mpz_probab_prime_p(x.get_mpz_t(), 32) != 0;
 #endif
 }
-inline size_t getBitSize(const mpz_class& x)
+inline size_t getBitSize(const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	return x.getBitSize();
@@ -391,7 +391,7 @@ inline size_t getBitSize(const mpz_class& x)
 	return mpz_sizeinbase(x.get_mpz_t(), 2);
 #endif
 }
-inline bool testBit(const mpz_class& x, size_t pos)
+inline bool testBit(const mpz_class1& x, size_t pos)
 {
 #ifdef MCL_USE_VINT
 	return x.testBit(pos);
@@ -399,7 +399,7 @@ inline bool testBit(const mpz_class& x, size_t pos)
 	return mpz_tstbit(x.get_mpz_t(), pos) != 0;
 #endif
 }
-inline void resetBit(mpz_class& x, size_t pos)
+inline void resetBit(mpz_class1& x, size_t pos)
 {
 #ifdef MCL_USE_VINT
 	x.setBit(pos, false);
@@ -407,7 +407,7 @@ inline void resetBit(mpz_class& x, size_t pos)
 	mpz_clrbit(x.get_mpz_t(), pos);
 #endif
 }
-inline void setBit(mpz_class& x, size_t pos, bool v = true)
+inline void setBit(mpz_class1& x, size_t pos, bool v = true)
 {
 #ifdef MCL_USE_VINT
 	x.setBit(pos, v);
@@ -419,7 +419,7 @@ inline void setBit(mpz_class& x, size_t pos, bool v = true)
 	}
 #endif
 }
-inline const Unit *getUnit(const mpz_class& x)
+inline const Unit *getUnit(const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	return x.getUnit();
@@ -427,11 +427,11 @@ inline const Unit *getUnit(const mpz_class& x)
 	return reinterpret_cast<const Unit*>(x.get_mpz_t()->_mp_d);
 #endif
 }
-inline Unit getUnit(const mpz_class& x, size_t i)
+inline Unit getUnit(const mpz_class1& x, size_t i)
 {
 	return getUnit(x)[i];
 }
-inline size_t getUnitSize(const mpz_class& x)
+inline size_t getUnitSize(const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	return x.getUnitSize();
@@ -463,13 +463,13 @@ size_t getLowerZeroBitNum(const T *x, size_t n)
 	get the number of lower zero
 	@note x != 0
 */
-inline size_t getLowerZeroBitNum(const mpz_class& x)
+inline size_t getLowerZeroBitNum(const mpz_class1& x)
 {
 	assert(!isZero(x));
 	return getLowerZeroBitNum(getUnit(x), getUnitSize(x));
 }
 
-inline mpz_class abs(const mpz_class& x)
+inline mpz_class1 abs(const mpz_class1& x)
 {
 #ifdef MCL_USE_VINT
 	return Vint::abs(x);
@@ -478,7 +478,7 @@ inline mpz_class abs(const mpz_class& x)
 #endif
 }
 
-inline void getRand(bool *pb, mpz_class& z, size_t bitSize, fp::RandGen rg = fp::RandGen())
+inline void getRand(bool *pb, mpz_class1& z, size_t bitSize, fp::RandGen rg = fp::RandGen())
 {
 	if (rg.isZero()) rg = fp::RandGen::get();
 	assert(bitSize > 1);
@@ -503,7 +503,7 @@ inline void getRand(bool *pb, mpz_class& z, size_t bitSize, fp::RandGen rg = fp:
 	setArray(pb, z, buf, n);
 }
 
-inline void getRandPrime(bool *pb, mpz_class& z, size_t bitSize, fp::RandGen rg = fp::RandGen(), bool setSecondBit = false, bool mustBe3mod4 = false)
+inline void getRandPrime(bool *pb, mpz_class1& z, size_t bitSize, fp::RandGen rg = fp::RandGen(), bool setSecondBit = false, bool mustBe3mod4 = false)
 {
 	if (rg.isZero()) rg = fp::RandGen::get();
 	assert(bitSize > 2);
@@ -512,7 +512,7 @@ inline void getRandPrime(bool *pb, mpz_class& z, size_t bitSize, fp::RandGen rg 
 		if (!*pb) return;
 		z |= 1; // odd
 		if (setSecondBit) {
-			z |= mpz_class(1) << (bitSize - 2);
+			z |= mpz_class1(1) << (bitSize - 2);
 		}
 		if (mustBe3mod4) {
 			z |= 3;
@@ -522,9 +522,9 @@ inline void getRandPrime(bool *pb, mpz_class& z, size_t bitSize, fp::RandGen rg 
 		if (ret) return;
 	}
 }
-inline mpz_class getQuadraticNonResidue(const mpz_class& p)
+inline mpz_class1 getQuadraticNonResidue(const mpz_class1& p)
 {
-	mpz_class g = 2;
+	mpz_class1 g = 2;
 	while (legendre(g, p) > 0) {
 		++g;
 	}
@@ -534,7 +534,7 @@ inline mpz_class getQuadraticNonResidue(const mpz_class& p)
 namespace impl {
 
 template<class Vec>
-void convertToBinary(Vec& v, const mpz_class& x)
+void convertToBinary(Vec& v, const mpz_class1& x)
 {
 	const size_t len = gmp::getBitSize(x);
 	v.resize(len);
@@ -597,7 +597,7 @@ size_t getNumOfNonZeroElement(const Vec& v)
 	return true if naf is selected
 */
 template<class Vec>
-bool getNAF(Vec& v, const mpz_class& x)
+bool getNAF(Vec& v, const mpz_class1& x)
 {
 	Vec bin;
 	impl::convertToBinary(bin, x);
@@ -619,7 +619,7 @@ bool getNAF(Vec& v, const mpz_class& x)
 	v = 0 or (|v| <= 2^(w-1) - 1 and odd)
 */
 template<class Vec>
-void getNAFwidth(bool *pb, Vec& naf, mpz_class x, size_t w)
+void getNAFwidth(bool *pb, Vec& naf, mpz_class1 x, size_t w)
 {
 	assert(w > 0);
 	*pb = true;
@@ -670,40 +670,40 @@ void getNAFwidth(bool *pb, Vec& naf, mpz_class x, size_t w)
 }
 
 #ifndef CYBOZU_DONT_USE_EXCEPTION
-inline void setStr(mpz_class& z, const std::string& str, int base = 0)
+inline void setStr(mpz_class1& z, const std::string& str, int base = 0)
 {
 	bool b;
 	setStr(&b, z, str.c_str(), base);
 	if (!b) throw cybozu::Exception("gmp:setStr");
 }
 template<class T>
-void setArray(mpz_class& z, const T *buf, size_t n)
+void setArray(mpz_class1& z, const T *buf, size_t n)
 {
 	bool b;
 	setArray(&b, z, buf, n);
 	if (!b) throw cybozu::Exception("gmp:setArray");
 }
 template<class T>
-void getArray(T *buf, size_t maxSize, const mpz_class& x)
+void getArray(T *buf, size_t maxSize, const mpz_class1& x)
 {
 	bool b;
 	getArray(&b, buf, maxSize, x);
 	if (!b) throw cybozu::Exception("gmp:getArray");
 }
-inline bool isPrime(const mpz_class& x)
+inline bool isPrime(const mpz_class1& x)
 {
 	bool b;
 	bool ret = isPrime(&b, x);
 	if (!b) throw cybozu::Exception("gmp:isPrime");
 	return ret;
 }
-inline void getRand(mpz_class& z, size_t bitSize, fp::RandGen rg = fp::RandGen())
+inline void getRand(mpz_class1& z, size_t bitSize, fp::RandGen rg = fp::RandGen())
 {
 	bool b;
 	getRand(&b, z, bitSize, rg);
 	if (!b) throw cybozu::Exception("gmp:getRand");
 }
-inline void getRandPrime(mpz_class& z, size_t bitSize, fp::RandGen rg = fp::RandGen(), bool setSecondBit = false, bool mustBe3mod4 = false)
+inline void getRandPrime(mpz_class1& z, size_t bitSize, fp::RandGen rg = fp::RandGen(), bool setSecondBit = false, bool mustBe3mod4 = false)
 {
 	bool b;
 	getRandPrime(&b, z, bitSize, rg, setSecondBit, mustBe3mod4);
@@ -720,12 +720,12 @@ inline void getRandPrime(mpz_class& z, size_t bitSize, fp::RandGen rg = fp::Rand
 class SquareRoot {
 	bool isPrecomputed_;
 	bool isPrime;
-	mpz_class p;
-	mpz_class g;
+	mpz_class1 p;
+	mpz_class1 g;
 	int r;
-	mpz_class q; // p - 1 = 2^r q
-	mpz_class s; // s = g^q
-	mpz_class q_add_1_div_2;
+	mpz_class1 q; // p - 1 = 2^r q
+	mpz_class1 s; // s = g^q
+	mpz_class1 q_add_1_div_2;
 	struct Tbl {
 		const char *p;
 		const char *g;
@@ -734,7 +734,7 @@ class SquareRoot {
 		const char *s;
 		const char *q_add_1_div_2;
 	};
-	bool setIfPrecomputed(const mpz_class& p_)
+	bool setIfPrecomputed(const mpz_class1& p_)
 	{
 		static const Tbl tbl[] = {
 			{ // BN254.p
@@ -771,7 +771,7 @@ class SquareRoot {
 			},
 		};
 		for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-			mpz_class targetPrime;
+			mpz_class1 targetPrime;
 			bool b;
 			mcl::gmp::setStr(&b, targetPrime, tbl[i].p, 16);
 			if (!b) continue;
@@ -872,7 +872,7 @@ public:
 		printf("\"%s\",\n", mcl::gmp::getStr(q_add_1_div_2, 16).c_str());
 	}
 #endif
-	void set(bool *pb, const mpz_class& _p, bool usePrecomputedTable = true)
+	void set(bool *pb, const mpz_class1& _p, bool usePrecomputedTable = true)
 	{
 		if (usePrecomputedTable && setIfPrecomputed(_p)) {
 			*pb = true;
@@ -921,7 +921,7 @@ public:
 	}
 	bool operator!=(const SquareRoot& rhs) const { return !operator==(rhs); }
 #ifndef CYBOZU_DONT_USE_EXCEPTION
-	void set(const mpz_class& _p)
+	void set(const mpz_class1& _p)
 	{
 		bool b;
 		set(&b, _p);
@@ -937,9 +937,9 @@ public:
 */
 struct Modp {
 	static const size_t unitBitSize = sizeof(mcl::Unit) * 8;
-	mpz_class p_;
-	mpz_class u_;
-	mpz_class a_;
+	mpz_class1 p_;
+	mpz_class1 u_;
+	mpz_class1 a_;
 	size_t pBitSize_;
 	size_t N_;
 	bool initU_; // Is u_ initialized?
@@ -950,7 +950,7 @@ struct Modp {
 	{
 	}
 	// x &= 1 << (unitBitSize * unitSize)
-	void shrinkSize(mpz_class &x, size_t unitSize) const
+	void shrinkSize(mpz_class1 &x, size_t unitSize) const
 	{
 		size_t u = gmp::getUnitSize(x);
 		if (u < unitSize) return;
@@ -960,14 +960,14 @@ struct Modp {
 		assert(b);
 	}
 	// p_ is set by p and compute (u_, a_) if possible
-	void init(const mpz_class& p)
+	void init(const mpz_class1& p)
 	{
 		p_ = p;
 		pBitSize_ = gmp::getBitSize(p);
 		N_ = (pBitSize_ + unitBitSize - 1) / unitBitSize;
 		initU_ = false;
 #if 0
-		u_ = (mpz_class(1) << (unitBitSize * 2 * N_)) / p_;
+		u_ = (mpz_class1(1) << (unitBitSize * 2 * N_)) / p_;
 #else
 		/*
 			1 << (unitBitSize * 2 * N_) may be overflow,
@@ -982,10 +982,10 @@ struct Modp {
 		if (!b) return;
 #endif
 		u_ /= p_;
-		a_ = mpz_class(1) << (unitBitSize * (N_ + 1));
+		a_ = mpz_class1(1) << (unitBitSize * (N_ + 1));
 		initU_ = true;
 	}
-	void modp(mpz_class& r, const mpz_class& t) const
+	void modp(mpz_class1& r, const mpz_class1& t) const
 	{
 		if (t < p_) {
 			r = t;
@@ -1007,7 +1007,7 @@ struct Modp {
 			gmp::mod(r, t, p_);
 			return;
 		}
-		mpz_class q;
+		mpz_class1 q;
 		q = t;
 		q >>= unitBitSize * (N_ - 1);
 		q *= u_;

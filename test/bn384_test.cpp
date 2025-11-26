@@ -138,8 +138,8 @@ void testGTBLS12_377(const G1& P, const G2& Q)
  0x0066910d06a91685179f1b448b9b198d5ed2eabc44d21580005e5f708a3c7858eb9b921691e40ba25804aced41190d34\
  0x0008f3e3e451ff584f864ca1d53fc34562f2ebf3baa7c610d8a3b51a7fa9e8dfaac34399e40540e3bc57a73d11924c03";
 	GT e1, e2, e3;
-	const mpz_class& p = Fp::getOp().mp;
-	const mpz_class& r = Fr::getOp().mp;
+	const mpz_class1& p = Fp::getOp().mp;
+	const mpz_class1& r = Fr::getOp().mp;
 	e1.setStr(eStr);
 	GT::pow(e2, e1, r);
 	CYBOZU_TEST_ASSERT(e2.isOne());

@@ -302,7 +302,7 @@ int sheEncGT(sheCipherTextGT *c, const shePublicKey *pub, mclInt m)
 	return encT(c, pub, m);
 }
 
-bool setArray(mpz_class& m, const void *buf, mclSize bufSize)
+bool setArray(mpz_class1& m, const void *buf, mclSize bufSize)
 {
 	if (bufSize > Fr::getUnitSize() * sizeof(mcl::Unit)) return false;
 	bool b;
@@ -314,7 +314,7 @@ template<class CT>
 int encIntVecT(CT *c, const shePublicKey *pub, const void *buf, mclSize bufSize)
 	try
 {
-	mpz_class m;
+	mpz_class1 m;
 	if (!setArray(m, buf, bufSize)) return -1;
 	cast(pub)->enc(*cast(c), m);
 	return 0;
@@ -595,7 +595,7 @@ template<class CT>
 int mulIntVecT(CT& z, const CT& x, const void *buf, mclSize bufSize)
 	try
 {
-	mpz_class m;
+	mpz_class1 m;
 	if (!setArray(m, buf, bufSize)) return -1;
 	CT::mul(z, x, m);
 	return 0;
@@ -725,7 +725,7 @@ template<class CT>
 int pEncIntVecT(CT *c, const shePrecomputedPublicKey *pub, const void *buf, mclSize bufSize)
 	try
 {
-	mpz_class m;
+	mpz_class1 m;
 	if (!setArray(m, buf, bufSize)) return -1;
 	cast(pub)->enc(*cast(c), m);
 	return 0;

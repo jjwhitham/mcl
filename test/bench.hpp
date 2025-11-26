@@ -242,7 +242,7 @@ void testBench(const G1& P, const G2& Q)
 	CYBOZU_TEST_EQUAL(e1, e2);
 }
 
-inline void SquareRootPrecomputeTest(const mpz_class& p)
+inline void SquareRootPrecomputeTest(const mpz_class1& p)
 {
 	mcl::SquareRoot sq1, sq2;
 	bool b;

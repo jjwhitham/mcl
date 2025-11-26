@@ -77,16 +77,16 @@ CYBOZU_TEST_AUTO(size)
 
 void testParam(const TestSet& ts)
 {
-	CYBOZU_TEST_EQUAL(Fr::getOp().mp, mpz_class(ts.r));
-	CYBOZU_TEST_EQUAL(Fp::getOp().mp, mpz_class(ts.p));
+	CYBOZU_TEST_EQUAL(Fr::getOp().mp, mpz_class1(ts.r));
+	CYBOZU_TEST_EQUAL(Fp::getOp().mp, mpz_class1(ts.p));
 }
 
 void finalExpC(Fp12& y, const Fp12& x)
 {
-	const mpz_class& r = Fr::getOp().mp;
-	const mpz_class& p = Fp::getOp().mp;
-	mpz_class p2 = p * p;
-	mpz_class p4 = p2 * p2;
+	const mpz_class1& r = Fr::getOp().mp;
+	const mpz_class1& p = Fp::getOp().mp;
+	mpz_class1 p2 = p * p;
+	mpz_class1 p4 = p2 * p2;
 #if 1
 	Fp12::pow(y, x, p2 + 1);
 	Fp12::pow(y, y, p4 * p2 - 1);
@@ -197,7 +197,7 @@ void testFp12pow(const G1& P, const G2& Q)
 	pairing(e, P, Q);
 	cybozu::XorShift rg;
 	for (int i = -10; i < 10; i++) {
-		mpz_class xm = i;
+		mpz_class1 xm = i;
 		Fp12::pow(e1, e, xm);
 		Fp12::powGeneric(e2, e, xm);
 		CYBOZU_TEST_EQUAL(e1, e2);
@@ -205,7 +205,7 @@ void testFp12pow(const G1& P, const G2& Q)
 	for (int i = 0; i < 10; i++) {
 		Fr x;
 		x.setRand(rg);
-		mpz_class xm = x.getMpz();
+		mpz_class1 xm = x.getMpz();
 		Fp12::pow(e1, e, xm);
 		param.glv2.pow(e2, e, xm);
 		CYBOZU_TEST_EQUAL(e1, e2);
@@ -216,8 +216,8 @@ void testFp12pow(const G1& P, const G2& Q)
 void testMillerLoop2(const G1& P1, const G2& Q1)
 {
 	Fp12 e1, e2, e3;
-	mpz_class c1("12342342423442");
-	mpz_class c2("329428049820348209482");
+	mpz_class1 c1("12342342423442");
+	mpz_class1 c2("329428049820348209482");
 	G2 Q2;
 	G1 P2;
 	G2::mul(Q2, Q1, c1);
@@ -266,7 +266,7 @@ void testPairing(const G1& P, const G2& Q, const char *eStr)
 #else
 	const int count = 1000;
 #endif
-	mpz_class a;
+	mpz_class1 a;
 	cybozu::XorShift rg;
 	for (int i = 0; i < count; i++) {
 		Fr r;
@@ -519,7 +519,7 @@ void testCurve(const mcl::CurveParam& cp)
 	GT e1, e2;
 	pairing(e1, P, Q);
 	cybozu::XorShift rg;
-	mpz_class a, b;
+	mpz_class1 a, b;
 	Fr r;
 	r.setRand(rg); a = r.getMpz();
 	r.setRand(rg); b = r.getMpz();
@@ -700,12 +700,12 @@ CYBOZU_TEST_AUTO(verifyG2)
 	CYBOZU_TEST_ASSERT(n == 0);
 }
 
-void splitTest(const mpz_class& mx, const mpz_class& L)
+void splitTest(const mpz_class1& mx, const mpz_class1& L)
 {
 	mcl::Unit x[4], a[2], b[2];
 	mcl::gmp::getArray(x, 4, mx);
 	mcl::ec::optimizedSplitRawForBLS12_381(a, b, x);
-	mpz_class ma, mb;
+	mpz_class1 ma, mb;
 	mcl::gmp::setArray(ma, a, 2);
 	mcl::gmp::setArray(mb, b, 2);
 	CYBOZU_TEST_EQUAL(mb, mx / L);
@@ -715,7 +715,7 @@ void splitTest(const mpz_class& mx, const mpz_class& L)
 CYBOZU_TEST_AUTO(split)
 {
 	const char *Ls = "ac45a4010001a40200000000ffffffff";
-	mpz_class L;
+	mpz_class1 L;
 	mcl::gmp::setStr(L, Ls, 16);
 	cybozu::XorShift rg;
 	Fr x;
@@ -723,8 +723,8 @@ CYBOZU_TEST_AUTO(split)
 		x.setByCSPRNG(rg);
 		splitTest(x.getMpz(), L);
 	}
-	const mpz_class LL = L*L;
-	const mpz_class tbl[] = {
+	const mpz_class1 LL = L*L;
+	const mpz_class1 tbl[] = {
 		0, 1, 2, 3, L-1, L, L+1, L*2, L*2-1, L*2+1, LL-L, LL-1, LL+1, LL+L-2, LL+L-1, LL+L,
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {

@@ -40,22 +40,22 @@ void setRandNF(Unit *x, size_t n, RG& rg)
 #endif
 }
 
-mpz_class to_mpz(Unit x)
+mpz_class1 to_mpz(Unit x)
 {
 #if MCL_SIZEOF_UNIT == 4
 	return x;
 #else
 	uint32_t L = uint32_t(x);
 	uint32_t H = uint32_t(x >> 32);
-	return (mpz_class(H) << 32) | L;
+	return (mpz_class1(H) << 32) | L;
 #endif
 }
 
-void setArray(mpz_class& z, const Unit *buf, size_t n)
+void setArray(mpz_class1& z, const Unit *buf, size_t n)
 {
 	mpz_import(z.get_mpz_t(), n, -1, sizeof(*buf), 0, 0, buf);
 }
-void divmod(mpz_class& q, mpz_class& r, const mpz_class& x, const mpz_class& y)
+void divmod(mpz_class1& q, mpz_class1& r, const mpz_class1& x, const mpz_class1& y)
 {
 	mpz_divmod(q.get_mpz_t(), r.get_mpz_t(), x.get_mpz_t(), y.get_mpz_t());
 }
@@ -114,7 +114,7 @@ CYBOZU_TEST_AUTO(subT)
 	const size_t N = 4;
 	Unit x[N], y[N], z[N], x2[N];
 	cybozu::XorShift rg;
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -135,7 +135,7 @@ CYBOZU_TEST_AUTO(mulUnitT)
 	const size_t N = 4;
 	Unit x[N], y, z[N];
 	cybozu::XorShift rg;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, N, rg);
 		setRand(&y, 1, rg);
@@ -154,7 +154,7 @@ CYBOZU_TEST_AUTO(mulUnitAddT)
 	const size_t N = 4;
 	Unit x[N], z[N];
 	cybozu::XorShift rg;
-	mpz_class mx, mz, mt;
+	mpz_class1 mx, mz, mt;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N, rg);
@@ -173,7 +173,7 @@ CYBOZU_TEST_AUTO(mulT)
 	const size_t N = 6;
 	Unit x[N], y[N], z[N * 2];
 	cybozu::XorShift rg;
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -199,7 +199,7 @@ CYBOZU_TEST_AUTO(shlT)
 	const size_t N = 4;
 	Unit x[N], z[N];
 	cybozu::XorShift rg;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N, rg);
@@ -218,7 +218,7 @@ CYBOZU_TEST_AUTO(shrT)
 	const size_t N = 4;
 	Unit x[N], z[N];
 	cybozu::XorShift rg;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N, rg);
@@ -237,7 +237,7 @@ CYBOZU_TEST_AUTO(shiftLeft)
 	const size_t N = 4;
 	Unit x[N], z[N*2];
 	cybozu::XorShift rg;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N, rg);
@@ -255,7 +255,7 @@ CYBOZU_TEST_AUTO(shiftRight)
 	const size_t N = 4;
 	Unit x[N*2], z[N*2];
 	cybozu::XorShift rg;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N*2, rg);
@@ -279,7 +279,7 @@ CYBOZU_TEST_AUTO(addUnit)
 		{ { 1, Unit(-1) }, 5 },
 		{ { Unit(-1), Unit(-2) }, 7 },
 	};
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
 		const Unit *x = tbl[i].x;
 		Unit y = tbl[i].y;
@@ -302,7 +302,7 @@ CYBOZU_TEST_AUTO(divUnit)
 	const size_t N = 4;
 	Unit x[N], q[N];
 	cybozu::XorShift rg;
-	mpz_class mx, mq;
+	mpz_class1 mx, mq;
 	for (int i = 0; i < 100; i++) {
 		Unit y;
 		setRand(x, N, rg);
@@ -333,7 +333,7 @@ CYBOZU_TEST_AUTO(divFullBit)
 	const size_t qN = xN - yN + 1;
 	Unit x[xN], y[yN], q[qN];
 	cybozu::XorShift rg;
-	mpz_class mx, my, mq, mr;
+	mpz_class1 mx, my, mq, mr;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, xN, rg);
 		setRand(y, yN, rg);
@@ -360,7 +360,7 @@ CYBOZU_TEST_AUTO(divSmall)
 	const size_t N = 4;
 	Unit x[N], y[N], q;
 	cybozu::XorShift rg;
-	mpz_class mx, my, mr;
+	mpz_class1 mx, my, mr;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -374,7 +374,7 @@ CYBOZU_TEST_AUTO(divSmall)
 		CYBOZU_TEST_EQUAL(to_mpz(q) * my + mr, mx);
 	}
 #ifdef NDEBUG
-	mpz_class mq;
+	mpz_class1 mq;
 	CYBOZU_BENCH_C("gmp  ", C, divmod, mq, mr, mx, my);
 	CYBOZU_BENCH_C("small", C, setRandAndTest, N, rg, divSmall, &q, 1, y, N);
 #endif
@@ -388,7 +388,7 @@ CYBOZU_TEST_AUTO(div)
 	const size_t qN = xN - yN + 1;
 	Unit x[xN], y[yN], q[qN];
 	cybozu::XorShift rg;
-	mpz_class mx, my, mq, mr;
+	mpz_class1 mx, my, mq, mr;
 	for (int i = 0; i < 100; i++) {
 		setRand(x, xN, rg);
 		setRand(y, yN, rg);
@@ -513,7 +513,7 @@ CYBOZU_TEST_AUTO(divMod)
 	Unit yBuf[N];
 	Unit qBuf[N];
 	Unit rBuf[N];
-	mpz_class mx, my, mq, mr, mr2;
+	mpz_class1 mx, my, mq, mr, mr2;
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
 		size_t xn = mcl::fp::hexToArray(xBuf, N, tbl[i].x, strlen(tbl[i].x));
 		size_t yn = mcl::fp::hexToArray(yBuf, N, tbl[i].y, strlen(tbl[i].y));
@@ -547,14 +547,14 @@ CYBOZU_TEST_AUTO(maskN)
 	const uint64_t *org = org32;
 	const size_t n = n64 * 2;
 #endif
-	mpz_class morg, mx;
+	mpz_class1 morg, mx;
 	setArray(morg, org, n);
 	for (size_t i = 0; i <= MCL_SIZEOF_UNIT * 8 * n; i++) {
 		Unit x[n];
 		memcpy(x, org, MCL_SIZEOF_UNIT * n);
 		maskN(x, n, i);
 		setArray(mx, x, n);
-		CYBOZU_TEST_EQUAL(morg & ((mpz_class(1) << i) - 1), mx);
+		CYBOZU_TEST_EQUAL(morg & ((mpz_class1(1) << i) - 1), mx);
 	}
 }
 
@@ -563,7 +563,7 @@ void testAdd()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N], z[N], CF;
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -594,7 +594,7 @@ void testAddNF()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N], z[N];
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRandNF(x, N, rg);
 		setRandNF(y, N, rg);
@@ -625,7 +625,7 @@ void testSub()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N], z[N], CF;
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -661,7 +661,7 @@ void testSubNF()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N], z[N], CF;
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRandNF(x, N, rg);
 		setRandNF(y, N, rg);
@@ -697,7 +697,7 @@ void testMulUnit()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y, z[N], ret;
-	mpz_class mx, mz;
+	mpz_class1 mx, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		setRand(&y, 1, rg);
@@ -727,7 +727,7 @@ void testMulUnitAdd()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y, z[N], ret;
-	mpz_class mx, mz, mz2;
+	mpz_class1 mx, mz, mz2;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		setRand(z, N, rg);
@@ -785,10 +785,10 @@ void mulKar(Unit *z, const Unit *x, const Unit *y)
 
 template<size_t N, bool exec>
 struct testMulKar {
-	static inline void call(Unit *z, const Unit *x, const Unit *y, const mpz_class& mx, const mpz_class& my)
+	static inline void call(Unit *z, const Unit *x, const Unit *y, const mpz_class1& mx, const mpz_class1& my)
 	{
 		mulKar<N>(z, x, y);
-		mpz_class mz = 0;
+		mpz_class1 mz = 0;
 		setArray(mz, z, N * 2);
 		CYBOZU_TEST_EQUAL(mx * my, mz);
 	}
@@ -801,7 +801,7 @@ struct testMulKar {
 
 template<size_t N>
 struct testMulKar <N, false> {
-	static inline void call(Unit *, const Unit *, const Unit *, const mpz_class&, const mpz_class&) {}
+	static inline void call(Unit *, const Unit *, const Unit *, const mpz_class1&, const mpz_class1&) {}
 	static inline void bench(Unit *, const Unit *, const Unit *, int) {}
 };
 
@@ -810,7 +810,7 @@ void testMul()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N], z[N * 2];
-	mpz_class mx, my, mz;
+	mpz_class1 mx, my, mz;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		setRand(y, N, rg);
@@ -863,10 +863,10 @@ void sqrKar(Unit *z, const Unit *x)
 
 template<size_t N, bool exec>
 struct testSqrKar {
-	static inline void call(Unit *y, const Unit *x, const mpz_class& mx)
+	static inline void call(Unit *y, const Unit *x, const mpz_class1& mx)
 	{
 		sqrKar<N>(y, x);
-		mpz_class my = 0;
+		mpz_class1 my = 0;
 		setArray(my, y, N * 2);
 		CYBOZU_TEST_EQUAL(mx * mx, my);
 	}
@@ -879,7 +879,7 @@ struct testSqrKar {
 
 template<size_t N>
 struct testSqrKar <N, false> {
-	static inline void call(Unit *, const Unit *, const mpz_class&)  {}
+	static inline void call(Unit *, const Unit *, const mpz_class1&)  {}
 	static inline void bench(Unit *, const Unit *, int) {}
 };
 
@@ -888,7 +888,7 @@ void testSqr()
 {
 	cybozu::XorShift rg;
 	Unit x[N], y[N * 2];
-	mpz_class mx, my;
+	mpz_class1 mx, my;
 	for (size_t i = 0; i < C; i++) {
 		setRand(x, N, rg);
 		sqrT<N>(y, x);

@@ -12,7 +12,7 @@ using namespace mcl;
 using namespace mcl::fp;
 const size_t N = 12;
 
-void mulGmp(mpz_class& z, const mpz_class& x, const mpz_class& y, const mpz_class& p)
+void mulGmp(mpz_class1& z, const mpz_class1& x, const mpz_class1& y, const mpz_class1& p)
 {
 	z = (x * y) % p;
 }
@@ -29,8 +29,8 @@ void compareGmp(const std::string& pStr)
 		s1 = os.str();
 	}
 	{
-		const mpz_class p(pStr);
-		mpz_class x(xStr);
+		const mpz_class1 p(pStr);
+		mpz_class1 x(xStr);
 		CYBOZU_BENCH_C("mul by GMP", 1000, mulGmp, x, x, x, p);
 		std::ostringstream os;
 		os << x;
@@ -47,7 +47,7 @@ void test(const std::string& pStr)
 	Fp::init(pStr.c_str());
 	const mcl::fp::Op& op = Fp::getOp();
 	printf("bitSize=%d\n", (int)Fp::getBitSize());
-	mpz_class p(pStr);
+	mpz_class1 p(pStr);
 	Fp x = 123456;
 	Fp y;
 	Fp::pow(y, x, p);

@@ -205,7 +205,7 @@ void ioModeTest()
 
 void edgeTest()
 {
-	const mpz_class& m = Fp::getOp().mp;
+	const mpz_class1& m = Fp::getOp().mp;
 	/*
 		real mont
 		   0    0
@@ -214,17 +214,17 @@ void edgeTest()
 		  -1    -R^-1
 		  -R    -1
 	*/
-	mpz_class t = 1;
+	mpz_class1 t = 1;
 	const size_t N = Fp::getUnitSize();
-	const mpz_class R = (t << (N * mcl::UnitBitSize)) % m;
-	const mpz_class tbl[] = {
+	const mpz_class1 R = (t << (N * mcl::UnitBitSize)) % m;
+	const mpz_class1 tbl[] = {
 		0, 1, 2, 0x12345678, R, m - R, m-1, m-2, m-3
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		const mpz_class& x = tbl[i];
+		const mpz_class1& x = tbl[i];
 		for (size_t j = i; j < CYBOZU_NUM_OF_ARRAY(tbl); j++) {
-			const mpz_class& y = tbl[j];
-			mpz_class z = (x * y) % m;
+			const mpz_class1& y = tbl[j];
+			mpz_class1 z = (x * y) % m;
 			Fp xx, yy;
 			xx.setMpz(x);
 			yy.setMpz(y);
@@ -340,7 +340,7 @@ void compareTest()
 		size_t n = Fp::getModulo(buf, sizeof(buf));
 		CYBOZU_TEST_EQUAL(n, str.size());
 		CYBOZU_TEST_EQUAL(buf, str.c_str());
-		mpz_class half(str);
+		mpz_class1 half(str);
 		half = (half - 1) / 2;
 		Fp x;
 		x.setMpz(half - 1);
@@ -356,7 +356,7 @@ void moduloTest(const char *pStr)
 {
 	std::string str;
 	Fp::getModulo(str);
-	CYBOZU_TEST_EQUAL(str, mcl::gmp::getStr(mpz_class(pStr)));
+	CYBOZU_TEST_EQUAL(str, mcl::gmp::getStr(mpz_class1(pStr)));
 }
 
 void opeTest()
@@ -479,7 +479,7 @@ void powGmp()
 	x = 12345;
 	z = 1;
 	for (int i = 0; i < 100; i++) {
-		Fp::pow(y, x, mpz_class(i));
+		Fp::pow(y, x, mpz_class1(i));
 		CYBOZU_TEST_EQUAL(y, z);
 		z *= x;
 	}
@@ -509,8 +509,8 @@ void setArrayMaskTest1()
 
 void setArrayModTest()
 {
-	const mpz_class& p = Fp::getOp().mp;
-	mpz_class tbl[] = {
+	const mpz_class1& p = Fp::getOp().mp;
+	mpz_class1 tbl[] = {
 		0, // max
 		0,
 		1,
@@ -531,7 +531,7 @@ void setArrayModTest()
 	mcl::gmp::setStr(tbl[0], maxStr, 2);
 	const size_t unitByteSize = sizeof(mcl::Unit);
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		const mpz_class& x = tbl[i];
+		const mpz_class1& x = tbl[i];
 		const mcl::Unit *px = mcl::gmp::getUnit(x);
 		const size_t xn = mcl::gmp::getUnitSize(x);
 		const size_t xByteSize = xn * unitByteSize;
@@ -716,7 +716,7 @@ void getStrTest()
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
 		const char *s = tbl[i];
-		mpz_class mx(s);
+		mpz_class1 mx(s);
 		if (mx >= Fp::getOp().mp) continue;
 		Fp y(s);
 		std::string xs, ys;
@@ -759,7 +759,7 @@ CYBOZU_TEST_AUTO(getArray)
 		{ "0x11112222333344445555666677778888", { 0x77778888, 0x55556666, 0x33334444, 0x11112222 }, 4 },
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		mpz_class x(tbl[i].s);
+		mpz_class1 x(tbl[i].s);
 		const size_t bufN = 8;
 		uint32_t buf[bufN];
 		mcl::gmp::getArray(buf, bufN, x);
@@ -818,8 +818,8 @@ void serializeTest()
 
 void modpTest()
 {
-	const mpz_class& p = Fp::getOp().mp;
-	mpz_class tbl[] = {
+	const mpz_class1& p = Fp::getOp().mp;
+	mpz_class1 tbl[] = {
 		0, // max
 		0,
 		1,
@@ -841,8 +841,8 @@ void modpTest()
 	mcl::Modp modp;
 	modp.init(p);
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		const mpz_class& x = tbl[i];
-		mpz_class r1, r2;
+		const mpz_class1& x = tbl[i];
+		mpz_class1 r1, r2;
 		r1 = x % p;
 		modp.modp(r2, x);
 		CYBOZU_TEST_EQUAL(r1, r2);
@@ -869,14 +869,14 @@ CYBOZU_TEST_AUTO(mod_NIST_P521)
 	};
 	const char *p = "0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
 	Fp::init(p);
-	const mpz_class mp(p);
+	const mpz_class1 mp(p);
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		mpz_class mx(tbl[i]);
+		mpz_class1 mx(tbl[i]);
 		mcl::Unit in[N * 2 + 1] = {};
 		mcl::Unit ok[N + 1];
 		mcl::Unit ex[N + 1];
 		mcl::gmp::getArray(in, N * 2 + 1, mx);
-		mpz_class my = mx % mp;
+		mpz_class1 my = mx % mp;
 		mcl::gmp::getArray(ok, N + 1, my);
 #ifdef MCL_USE_LLVM
 		mcl_fpDbl_mod_NIST_P521L(ex, in, Fp::getOp().p);
@@ -897,7 +897,7 @@ void mul2Test()
 {
 	const int x0 = 1234567;
 	Fp x = x0;
-	mpz_class mx = x0;
+	mpz_class1 mx = x0;
 	for (size_t i = 0; i < 100; i++) {
 		Fp::mul2(x, x);
 		mx = (mx * 2) % Fp::getOp().mp;
@@ -948,12 +948,12 @@ void getMontgomeryCoeffTest()
 	CYBOZU_TEST_EQUAL(t[0], 0u);
 }
 
-void getBinWidthTest1(const mpz_class& x, size_t w)
+void getBinWidthTest1(const mpz_class1& x, size_t w)
 {
 	uint8_t bin[512];
 	size_t len = mcl::fp::getBinWidth(bin, sizeof(bin), mcl::gmp::getUnit(x), mcl::gmp::getUnitSize(x), w);
 	CYBOZU_TEST_ASSERT(len > 0);
-	mpz_class y = 0;
+	mpz_class1 y = 0;
 	for (size_t i = 0; i < len; i++) {
 		y <<= 1;
 		uint8_t b = bin[len-1-i];
@@ -967,10 +967,10 @@ void getBinWidthTest1(const mpz_class& x, size_t w)
 CYBOZU_TEST_AUTO(getBinWidth)
 {
 	for (int i = 0; i < 100; i++) {
-		getBinWidthTest1(mpz_class(i), 4);
+		getBinWidthTest1(mpz_class1(i), 4);
 	}
 	cybozu::XorShift rg;
-	mpz_class x;
+	mpz_class1 x;
 	for (int i = 0; i < 100; i++) {
 		mcl::gmp::getRand(x, 255, rg);
 		size_t w = (rg.get32() & 3) + 3;

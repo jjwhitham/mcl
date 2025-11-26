@@ -7,16 +7,16 @@ CYBOZU_TEST_AUTO(sqrt)
 	const int tbl[] = { 3, 5, 7, 11, 13, 17, 19, 257, 997, 1031 };
 	mcl::SquareRoot sq;
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		const mpz_class p = tbl[i];
+		const mpz_class1 p = tbl[i];
 		sq.set(p);
-		for (mpz_class a = 0; a < p; a++) {
-			mpz_class x;
+		for (mpz_class1 a = 0; a < p; a++) {
+			mpz_class1 x;
 			bool b1 = sq.get(x, a);
-			mpz_class x2;
+			mpz_class1 x2;
 			bool b2 = sq.get2(x2, a);
 			CYBOZU_TEST_EQUAL(b1, b2);
 			if (b1) {
-				mpz_class y;
+				mpz_class1 y;
 				y = (x * x) % p;
 				CYBOZU_TEST_EQUAL(a, y);
 				CYBOZU_TEST_EQUAL(x, x2);

@@ -8,10 +8,10 @@ CYBOZU_TEST_AUTO(testBit)
 	const size_t tbl[] = {
 		3, 9, 5, 10, 50, maxBit
 	};
-	mpz_class a;
+	mpz_class1 a;
 	std::vector<bool> b(maxBit + 1);
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		a |= mpz_class(1) << tbl[i];
+		a |= mpz_class1(1) << tbl[i];
 		b[tbl[i]] = 1;
 	}
 	for (size_t i = 0; i <= maxBit; i++) {
@@ -41,7 +41,7 @@ CYBOZU_TEST_AUTO(getStr)
 		{ -2147483647, "-2147483647", "-7fffffff" },
 	};
 	for (size_t i = 0; i < CYBOZU_NUM_OF_ARRAY(tbl); i++) {
-		mpz_class x = tbl[i].x;
+		mpz_class1 x = tbl[i].x;
 		char buf[32];
 		size_t n, len;
 		len = strlen(tbl[i].dec);
@@ -63,7 +63,7 @@ CYBOZU_TEST_AUTO(getStr)
 CYBOZU_TEST_AUTO(getRandPrime)
 {
 	for (int i = 0; i < 10; i++) {
-		mpz_class z;
+		mpz_class1 z;
 		mcl::gmp::getRandPrime(z, i * 10 + 3);
 		CYBOZU_TEST_ASSERT(mcl::gmp::isPrime(z));
 	}

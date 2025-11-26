@@ -10,9 +10,9 @@ struct MapTo {
 	};
 	Fp c1_; // sqrt(-3)
 	Fp c2_; // (-1 + sqrt(-3)) / 2
-	mpz_class z_;
-	mpz_class z2_;
-	mpz_class cofactor_;
+	mpz_class1 z_;
+	mpz_class1 z2_;
+	mpz_class1 cofactor_;
 	int type_;
 	int curveType_;
 	int mapToMode_;
@@ -26,7 +26,7 @@ struct MapTo {
 
 	int legendre(bool *pb, const Fp& x) const
 	{
-		mpz_class xx;
+		mpz_class1 xx;
 		x.getMpz(pb, xx);
 		if (!*pb) return 0;
 		return gmp::legendre(xx, Fp::getOp().mp);
@@ -140,7 +140,7 @@ struct MapTo {
 	/*
 		cofactor_ is for G2(not used now)
 	*/
-	void initBN(const mpz_class& cofactor, const mpz_class &z, int curveType)
+	void initBN(const mpz_class1& cofactor, const mpz_class1 &z, int curveType)
 	{
 		z_ = z;
 		cofactor_ = cofactor;
@@ -158,7 +158,7 @@ struct MapTo {
 		(void)b;
 		c2_ = (c1_ - 1) / 2;
 	}
-	void initBLS12(const mpz_class& z, int curveType)
+	void initBLS12(const mpz_class1& z, int curveType)
 	{
 		z_ = z;
 		if (curveType == MCL_BLS12_381) {
@@ -210,7 +210,7 @@ struct MapTo {
 	/*
 		if type == STD_ECtype, then cofactor, z are not used.
 	*/
-	void init(const mpz_class& cofactor, const mpz_class &z, int curveType)
+	void init(const mpz_class1& cofactor, const mpz_class1 &z, int curveType)
 	{
 		curveType_ = curveType;
 		if (0 <= curveType && curveType < MCL_EC_BEGIN) {
@@ -297,7 +297,7 @@ void mapTo_WB19_Fp2ToG2(G2& P, const Fp2& t, const Fp2 *t2 = 0){
 	mapTo.mapTo_WB19_.Fp2ToG2(P, t, t2);
 }
 
-void mapToInit(const mpz_class& cofactor, const mpz_class &z, int curveType)
+void mapToInit(const mpz_class1& cofactor, const mpz_class1 &z, int curveType)
 {
 	mapTo.init(cofactor, z, curveType);
 }

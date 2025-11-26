@@ -33,7 +33,7 @@ CYBOZU_TEST_AUTO(ecdsa)
 CYBOZU_TEST_AUTO(mul)
 {
 	mcl::ecdsa::Fp x = -3, y;
-	const mpz_class p = mcl::ecdsa::Fp::getOp().mp;
+	const mpz_class1 p = mcl::ecdsa::Fp::getOp().mp;
 	for (int i = 0; i < 100; i++) {
 		Fp::pow(y, x, p - 1);
 		CYBOZU_TEST_EQUAL(y, 1);
@@ -264,7 +264,7 @@ CYBOZU_TEST_AUTO(edgeCase)
 template<class T>
 void invByPow(T& y, const T& x)
 {
-	static mpz_class p2 = T::getOp().mp - 2;
+	static mpz_class1 p2 = T::getOp().mp - 2;
 	T::pow(y, x, p2);
 }
 

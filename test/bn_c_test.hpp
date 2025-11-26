@@ -1017,25 +1017,25 @@ CYBOZU_TEST_AUTO(mod)
 		// Fp
 		char buf[1024];
 		mclBn_getFieldOrder(buf, sizeof(buf));
-		mpz_class p(buf);
-		mpz_class x = mpz_class(1) << (mclBn_getFpByteSize() * 2);
+		mpz_class1 p(buf);
+		mpz_class1 x = mpz_class1(1) << (mclBn_getFpByteSize() * 2);
 		mclBnFp y;
 		int ret = mclBnFp_setLittleEndianMod(&y, mcl::gmp::getUnit(x), mcl::gmp::getUnitSize(x) * MCL_SIZEOF_UNIT);
 		CYBOZU_TEST_EQUAL(ret, 0);
 		mclBnFp_getStr(buf, sizeof(buf), &y, 10);
-		CYBOZU_TEST_EQUAL(mpz_class(buf), x % p);
+		CYBOZU_TEST_EQUAL(mpz_class1(buf), x % p);
 	}
 	{
 		// Fr
 		char buf[1024];
 		mclBn_getCurveOrder(buf, sizeof(buf));
-		mpz_class p(buf);
-		mpz_class x = mpz_class(1) << (mclBn_getFrByteSize() * 2);
+		mpz_class1 p(buf);
+		mpz_class1 x = mpz_class1(1) << (mclBn_getFrByteSize() * 2);
 		mclBnFr y;
 		int ret = mclBnFr_setLittleEndianMod(&y, mcl::gmp::getUnit(x), mcl::gmp::getUnitSize(x) * MCL_SIZEOF_UNIT);
 		CYBOZU_TEST_EQUAL(ret, 0);
 		mclBnFr_getStr(buf, sizeof(buf), &y, 10);
-		CYBOZU_TEST_EQUAL(mpz_class(buf), x % p);
+		CYBOZU_TEST_EQUAL(mpz_class1(buf), x % p);
 	}
 }
 #endif

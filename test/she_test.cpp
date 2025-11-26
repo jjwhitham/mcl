@@ -41,7 +41,7 @@ CYBOZU_TEST_AUTO(window)
 	G1 P, P2;
 	G2 Q, Q2;
 	GT e, e2;
-	mpz_class mr;
+	mpz_class1 mr;
 	{
 		Fr r;
 		r.setRand();
@@ -805,7 +805,7 @@ CYBOZU_TEST_AUTO(hashBench)
 	G1 P, P2;
 	G2 Q, Q2;
 	GT e, e2;
-	mpz_class mr;
+	mpz_class1 mr;
 	{
 		Fr r;
 		r.setRand();

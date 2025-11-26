@@ -57,7 +57,7 @@ struct MapTo_WB19 {
 	};
 	Dst dstG1;
 	Dst dstG2;
-	mpz_class sqrtConst; // (p^2 - 9) / 16
+	mpz_class1 sqrtConst; // (p^2 - 9) / 16
 	Fp2 root4[4];
 	Fp2 etas[4];
 	Fp2 xnum[4];
@@ -69,7 +69,7 @@ struct MapTo_WB19 {
 	Fp g1xden[11];
 	Fp g1ynum[16];
 	Fp g1yden[16];
-	mpz_class g1cofactor;
+	mpz_class1 g1cofactor;
 	int g1Z;
 	void init()
 	{

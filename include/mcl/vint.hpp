@@ -1,6 +1,6 @@
 #pragma once
 /**
-	emulate mpz_class
+	emulate mpz_class1
 */
 #include <mcl/bint.hpp>
 
@@ -1163,4 +1163,4 @@ public:
 
 } // mcl
 
-//typedef mcl::Vint mpz_class;
+//typedef mcl::Vint mpz_class1;

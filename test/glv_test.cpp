@@ -13,10 +13,10 @@ using namespace mcl::bn;
 */
 struct oldGLV {
 	Fp w; // (-1 + sqrt(-3)) / 2
-	mpz_class r;
-	mpz_class v; // 6z^2 + 4z + 1 > 0
-	mpz_class c; // 2z + 1
-	void init(const mpz_class& r, const mpz_class& z)
+	mpz_class1 r;
+	mpz_class1 v; // 6z^2 + 4z + 1 > 0
+	mpz_class1 c; // 2z + 1
+	void init(const mpz_class1& r, const mpz_class1& z)
 	{
 		if (!Fp::squareRoot(w, -3)) throw cybozu::Exception("oldGLV:init");
 		w = (w - 1) / 2;
@@ -37,7 +37,7 @@ struct oldGLV {
 		x = ap^2 + b mod r
 		assume(x < r);
 	*/
-	void split(mpz_class& a, mpz_class& b, const mpz_class& x) const
+	void split(mpz_class1& a, mpz_class1& b, const mpz_class1& x) const
 	{
 		assert(0 < x && x < r);
 		/*
@@ -49,7 +49,7 @@ struct oldGLV {
 			= s5 * (p^2 - 1) + s4 * p^2 + s2
 			= (s4 + s5) * p^2 + (s2 - s5)
 		*/
-		mpz_class t;
+		mpz_class1 t;
 		mcl::gmp::divmod(a, t, x, v); // a = t / v, t = t % v
 		a *= c;
 		mcl::gmp::divmod(b, a, a, v); // b = a / v, a = a % v
@@ -58,10 +58,10 @@ struct oldGLV {
 		b = t - b;
 	}
 	template<class G1>
-	void mul(G1& Q, const G1& P, const mpz_class& x) const
+	void mul(G1& Q, const G1& P, const mpz_class1& x) const
 	{
 		G1 A, B;
-		mpz_class a, b;
+		mpz_class1 a, b;
 		split(a, b, x);
 		mulP2(A, P);
 		G1::mul(A, A, a);
