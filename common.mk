@@ -125,6 +125,9 @@ ifeq ($(DEBUG),0)
 CFLAGS+=$(CFLAGS_OPT_USER)
 endif
 CFLAGS+=$(CFLAGS_USER)
+# Include flags exported via environment (CPPFLAGS) into CFLAGS so
+# Makefile's use of $(CFLAGS) picks up user-supplied -I and -D flags.
+CFLAGS += $(CPPFLAGS)
 ifneq ($(MCL_SIZEOF_UNIT),)
   CFLAGS+=-DMCL_SIZEOF_UNIT=$(MCL_SIZEOF_UNIT)
 endif
@@ -137,7 +140,8 @@ MCL_USE_GMP_LIB?=1
 ifeq ($(MCL_USE_GMP_LIB),1)
   GMP_LIB=-lgmp -lgmpxx
   ifeq ($(UNAME_S),Darwin)
-    GMP_DIR?=/opt/homebrew/
+    # default Homebrew prefix (no trailing slash to avoid // in -I/-L)
+    GMP_DIR?=/opt/homebrew
   endif
   ifneq ($(GMP_DIR),)
     CFLAGS+=-I$(GMP_DIR)/include
